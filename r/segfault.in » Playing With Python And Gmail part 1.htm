@@ -1,0 +1,1187 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head profile="http://gmpg.org/xfn/11">
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE7">
+
+	<title>segfault.in » Playing With Python And Gmail</title>
+	<link rel="alternate" type="application/rss+xml" title="RSS 2.0 - all posts" href="http://segfault.in/feed/">
+	<link rel="alternate" type="application/rss+xml" title="RSS 2.0 - all comments" href="http://segfault.in/comments/feed/">
+	<link rel="pingback" href="http://segfault.in/xmlrpc.php">
+
+	<!-- style START -->
+	<!-- default style -->
+	<style type="text/css" media="screen">@import url( http://segfault.in/wp-content/themes/inove/style.css );</style>
+	<!-- for translations -->
+		<!--[if IE]>
+		<link rel="stylesheet" href="http://segfault.in/wp-content/themes/inove/ie.css" type="text/css" media="screen" />
+	<![endif]-->
+	<!-- style END -->
+
+	<!-- script START -->
+	<script type="text/javascript" async="" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/quant.js"></script><script src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/widgets.js" async="" type="text/javascript"></script><script async="" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/cbgapi.loaded0"></script><script src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/ga.js" async="" type="text/javascript"></script><script type="text/javascript" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/base.js"></script>
+	<script type="text/javascript" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/menu.js"></script>
+	<!-- script END -->
+
+	<link rel="alternate" type="application/rss+xml" title="segfault.in » Playing With Python And Gmail Comments Feed" href="http://segfault.in/2010/07/playing-with-python-and-gmail-part-1/feed/">
+<link rel="stylesheet" id="sharedaddy-css" href="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/sharing.css" type="text/css" media="all">
+<link rel="stylesheet" id="subscribe_me-css" href="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/styles.css" type="text/css" media="all">
+<link rel="stylesheet" id="wp-stats-css" href="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/stats-css.css" type="text/css" media="all">
+<script type="text/javascript" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/jquery.js"></script>
+<script type="text/javascript" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/external-tracking.js"></script>
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="http://segfault.in/xmlrpc.php?rsd">
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="http://segfault.in/wp-includes/wlwmanifest.xml"> 
+<link rel="prev" title="FreeBSD Get CPU &amp; Memory Information" href="http://segfault.in/2010/07/freebsd-get-cpu-memory-information/">
+<link rel="next" title="Playing With Python And Gmail – Part 2" href="http://segfault.in/2010/08/playing-with-python-and-gmail-part-2/">
+<meta name="generator" content="WordPress 3.3.1, fitted with the WordPress Mobile Pack 1.2.4">
+<link rel="canonical" href="http://segfault.in/2010/07/playing-with-python-and-gmail-part-1/">
+<link rel="shortlink" href="http://wp.me/pogDp-gW">
+<meta name="google-site-verification" content="pCNCQSNU-4-QoUsFWfaANF7WjzEGsfIrUvO5Lol-Q2M"> 
+<link rel="stylesheet" href="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/diggdigg-style.css" type="text/css" media="screen">
+	<!--Facebook Like Button OpenGraph Settings Start-->
+	<meta property="og:site_name" content="segfault.in">
+	<meta property="og:title" content="Playing With Python And Gmail">
+		<meta property="og:description" content="In addition to its web interface Google also provides access via IMAP. The python imaplib module defines three classes, IMAP4, IMAP4_SSL an">
+	
+	<meta property="og:url" content="http://segfault.in/2010/07/playing-with-python-and-gmail-part-1/">
+	<meta property="fb:admins" content="">
+	<meta property="fb:app_id" content="">
+	<meta property="og:type" content="article">
+		<!--Facebook Like Button OpenGraph Settings End-->
+	
+<link rel="stylesheet" href="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/wp-syntax.css" type="text/css" media="screen">
+	<style type="text/css">.recentcomments a{display:inline !important;padding:0 !important;margin:0 !important;}</style>
+
+<!-- Wordpress Popular Posts v2.2.1 -->
+<link rel="stylesheet" href="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/wpp.css" type="text/css" media="screen">
+<!-- End Wordpress Popular Posts v2.2.1 -->
+<!-- Wordpress Popular Posts v2.2.1 -->
+<script type="text/javascript" charset="utf-8">
+    /* <![CDATA[ */				
+	jQuery.post('http://segfault.in/wp-admin/admin-ajax.php', {action: 'wpp_update', token: 'cfd62af7ba', id: 1050});
+    /* ]]> */
+</script>
+<!-- End Wordpress Popular Posts v2.2.1 -->
+            <!-- Google Analytics Tracking by Google Analyticator 6.2: http://ronaldheft.com/code/analyticator/ -->
+<script type="text/javascript">
+	var analyticsFileTypes = [''];
+	var analyticsEventTracking = 'enabled';
+</script>
+<script type="text/javascript">
+	var _gaq = _gaq || [];
+	_gaq.push(['_setAccount', 'UA-6659954-6']);
+	_gaq.push(['_trackPageview']);
+	_gaq.push(['_trackPageLoadTime']);
+
+	(function() {
+		var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+		ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+		var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+	})();
+</script>
+<script src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/nonSecureAnonymousFramework"></script><style type="text/css">.fb_hidden{position:absolute;top:-10000px;z-index:10001}
+.fb_invisible{display:none}
+.fb_reset{background:none;border-spacing:0;border:0;color:#000;cursor:auto;direction:ltr;font-family:"lucida grande", tahoma, verdana, arial, sans-serif;font-size: 11px;font-style:normal;font-variant:normal;font-weight:normal;letter-spacing:normal;line-height:1;margin:0;overflow:visible;padding:0;text-align:left;text-decoration:none;text-indent:0;text-shadow:none;text-transform:none;visibility:visible;white-space:normal;word-spacing:normal}
+.fb_link img{border:none}
+.fb_dialog{background:rgba(82, 82, 82, .7);position:absolute;top:-10000px;z-index:10001}
+.fb_dialog_advanced{padding:10px;-moz-border-radius:8px;-webkit-border-radius:8px}
+.fb_dialog_content{background:#fff;color:#333}
+.fb_dialog_close_icon{background:url(http://static.ak.fbcdn.net/rsrc.php/v1/yq/r/IE9JII6Z1Ys.png) no-repeat scroll 0 0 transparent;_background-image:url(http://static.ak.fbcdn.net/rsrc.php/v1/yL/r/s816eWC-2sl.gif);cursor:pointer;display:block;height:15px;position:absolute;right:18px;top:17px;width:15px;top:8px\9;right:7px\9}
+.fb_dialog_mobile .fb_dialog_close_icon{top:5px;left:5px;right:auto}
+.fb_dialog_padding{background-color:transparent;position:absolute;width:1px;z-index:-1}
+.fb_dialog_close_icon:hover{background:url(http://static.ak.fbcdn.net/rsrc.php/v1/yq/r/IE9JII6Z1Ys.png) no-repeat scroll 0 -15px transparent;_background-image:url(http://static.ak.fbcdn.net/rsrc.php/v1/yL/r/s816eWC-2sl.gif)}
+.fb_dialog_close_icon:active{background:url(http://static.ak.fbcdn.net/rsrc.php/v1/yq/r/IE9JII6Z1Ys.png) no-repeat scroll 0 -30px transparent;_background-image:url(http://static.ak.fbcdn.net/rsrc.php/v1/yL/r/s816eWC-2sl.gif)}
+.fb_dialog_loader{background-color:#f2f2f2;border:1px solid #606060;font-size: 24px;padding:20px}
+.fb_dialog_top_left,
+.fb_dialog_top_right,
+.fb_dialog_bottom_left,
+.fb_dialog_bottom_right{height:10px;width:10px;overflow:hidden;position:absolute}
+.fb_dialog_top_left{background:url(http://static.ak.fbcdn.net/rsrc.php/v1/ye/r/8YeTNIlTZjm.png) no-repeat 0 0;left:-10px;top:-10px}
+.fb_dialog_top_right{background:url(http://static.ak.fbcdn.net/rsrc.php/v1/ye/r/8YeTNIlTZjm.png) no-repeat 0 -10px;right:-10px;top:-10px}
+.fb_dialog_bottom_left{background:url(http://static.ak.fbcdn.net/rsrc.php/v1/ye/r/8YeTNIlTZjm.png) no-repeat 0 -20px;bottom:-10px;left:-10px}
+.fb_dialog_bottom_right{background:url(http://static.ak.fbcdn.net/rsrc.php/v1/ye/r/8YeTNIlTZjm.png) no-repeat 0 -30px;right:-10px;bottom:-10px}
+.fb_dialog_vert_left,
+.fb_dialog_vert_right,
+.fb_dialog_horiz_top,
+.fb_dialog_horiz_bottom{position:absolute;background:#525252;filter:alpha(opacity=70);opacity:.7}
+.fb_dialog_vert_left,
+.fb_dialog_vert_right{width:10px;height:100%}
+.fb_dialog_vert_left{margin-left:-10px}
+.fb_dialog_vert_right{right:0;margin-right:-10px}
+.fb_dialog_horiz_top,
+.fb_dialog_horiz_bottom{width:100%;height:10px}
+.fb_dialog_horiz_top{margin-top:-10px}
+.fb_dialog_horiz_bottom{bottom:0;margin-bottom:-10px}
+.fb_dialog_iframe{line-height:0}
+.fb_dialog_content .dialog_title{background:#6d84b4;border:1px solid #3b5998;color:#fff;font-size: 14px;font-weight:bold;margin:0}
+.fb_dialog_content .dialog_title > span{background:url(http://static.ak.fbcdn.net/rsrc.php/v1/yd/r/Cou7n-nqK52.gif)
+no-repeat 5px 50%;float:left;padding:5px 0 7px 26px}
+body.fb_hidden{-webkit-transform:none;height:100%;margin:0;left:-10000px;overflow:visible;position:absolute;top:-10000px;width:100%
+}
+.fb_dialog.fb_dialog_mobile.loading{background:url(http://static.ak.fbcdn.net/rsrc.php/v1/yO/r/_j03izEX40U.gif)
+white no-repeat 50% 50%;min-height:100%;min-width:100%;overflow:hidden;position:absolute;top:0;z-index:10001}
+.fb_dialog.fb_dialog_mobile.loading.centered{max-height:590px;min-height:590px;max-width:500px;min-width:500px}
+#fb-root #fb_dialog_ipad_overlay{background:rgba(0, 0, 0, .45);position:absolute;left:0;top:0;width:100%;min-height:100%;z-index:10000}
+#fb-root #fb_dialog_ipad_overlay.hidden{display:none}
+.fb_dialog.fb_dialog_mobile.loading iframe{visibility:hidden}
+.fb_dialog_content .dialog_header{-webkit-box-shadow:white 0 1px 1px -1px inset;background:-webkit-gradient(linear, 0 0, 0 100%, from(#738ABA), to(#2C4987));border-bottom:1px solid;border-color:#1d4088;color:#fff;font:14px Helvetica, sans-serif;font-weight:bold;text-overflow:ellipsis;text-shadow:rgba(0, 30, 84, .296875) 0 -1px 0;vertical-align:middle;white-space:nowrap}
+.fb_dialog_content .dialog_header table{-webkit-font-smoothing:subpixel-antialiased;height:43px;width:100%
+}
+.fb_dialog_content .dialog_header td.header_left{font-size: 12px;padding-left:5px;vertical-align:middle;width:60px
+}
+.fb_dialog_content .dialog_header td.header_right{font-size: 12px;padding-right:5px;vertical-align:middle;width:60px
+}
+.fb_dialog_content .touchable_button{background:-webkit-gradient(linear, 0 0, 0 100%, from(#4966A6),
+color-stop(0.5, #355492), to(#2A4887));border:1px solid #29447e;-webkit-background-clip:padding-box;-webkit-border-radius:3px;-webkit-box-shadow:rgba(0, 0, 0, .117188) 0 1px 1px inset,
+rgba(255, 255, 255, .167969) 0 1px 0;display:inline-block;margin-top:3px;max-width:85px;line-height:18px;padding:4px 12px;position:relative}
+.fb_dialog_content .dialog_header .touchable_button input{border:none;background:none;color:#fff;font:12px Helvetica, sans-serif;font-weight:bold;margin:2px -12px;padding:2px 6px 3px 6px;text-shadow:rgba(0, 30, 84, .296875) 0 -1px 0}
+.fb_dialog_content .dialog_header .header_center{color:#fff;font-size: 16px;font-weight:bold;line-height:18px;text-align:center;vertical-align:middle}
+.fb_dialog_content .dialog_content{background:url(http://static.ak.fbcdn.net/rsrc.php/v1/y9/r/jKEcVPZFk-2.gif) no-repeat 50% 50%;border:1px solid #555;border-bottom:0;border-top:0;height:150px}
+.fb_dialog_content .dialog_footer{background:#f2f2f2;border:1px solid #555;border-top-color:#ccc;height:40px}
+#fb_dialog_loader_close{float:left}
+.fb_dialog.fb_dialog_mobile .fb_dialog_close_button{text-shadow:rgba(0, 30, 84, .296875) 0 -1px 0}
+.fb_dialog.fb_dialog_mobile .fb_dialog_close_icon{visibility:hidden}
+.fb_iframe_widget{position:relative;display:-moz-inline-block;display:inline-block}
+.fb_iframe_widget iframe{position:relative;vertical-align:text-bottom}
+.fb_iframe_widget span{position:relative}
+.fb_hide_iframes iframe{position:relative;left:-10000px}
+.fb_iframe_widget_loader{position:relative;display:inline-block}
+.fb_iframe_widget_fluid{display:inline}
+.fb_iframe_widget_loader iframe{min-height:32px;z-index:2;zoom:1}
+.fb_iframe_widget_loader .FB_Loader{background:url(http://static.ak.fbcdn.net/rsrc.php/v1/y9/r/jKEcVPZFk-2.gif) no-repeat;height:32px;width:32px;margin-left:-16px;position:absolute;left:50%;z-index:4}
+.fb_button_simple,
+.fb_button_simple_rtl{background-image:url(http://static.ak.fbcdn.net/rsrc.php/v1/yH/r/eIpbnVKI9lR.png);background-repeat:no-repeat;cursor:pointer;outline:none;text-decoration:none}
+.fb_button_simple_rtl{background-position:right 0}
+.fb_button_simple .fb_button_text{margin:0 0 0 20px;padding-bottom:1px}
+.fb_button_simple_rtl .fb_button_text{margin:0 10px 0 0}
+a.fb_button_simple:hover .fb_button_text,
+a.fb_button_simple_rtl:hover .fb_button_text,
+.fb_button_simple:hover .fb_button_text,
+.fb_button_simple_rtl:hover .fb_button_text{text-decoration:underline}
+.fb_button,
+.fb_button_rtl{background:#29447e url(http://static.ak.fbcdn.net/rsrc.php/v1/yL/r/FGFbc80dUKj.png);background-repeat:no-repeat;cursor:pointer;display:inline-block;padding:0 0 0 1px;text-decoration:none;outline:none}
+.fb_button .fb_button_text,
+.fb_button_rtl .fb_button_text{background:#5f78ab url(http://static.ak.fbcdn.net/rsrc.php/v1/yL/r/FGFbc80dUKj.png);border-top:solid 1px #879ac0;border-bottom:solid 1px #1a356e;color:#fff;display:block;font-family:"lucida grande",tahoma,verdana,arial,sans-serif;font-weight:bold;padding:2px 6px 3px 6px;margin:1px 1px 0 21px;text-shadow:none}
+a.fb_button,
+a.fb_button_rtl,
+.fb_button,
+.fb_button_rtl{text-decoration:none}
+a.fb_button:active .fb_button_text,
+a.fb_button_rtl:active .fb_button_text,
+.fb_button:active .fb_button_text,
+.fb_button_rtl:active .fb_button_text{border-bottom:solid 1px #29447e;border-top:solid 1px #45619d;background:#4f6aa3;text-shadow:none}
+.fb_button_xlarge,
+.fb_button_xlarge_rtl{background-position:left -60px;font-size: 24px;line-height:30px}
+.fb_button_xlarge .fb_button_text{padding:3px 8px 3px 12px;margin-left:38px}
+a.fb_button_xlarge:active{background-position:left -99px}
+.fb_button_xlarge_rtl{background-position:right -268px}
+.fb_button_xlarge_rtl .fb_button_text{padding:3px 8px 3px 12px;margin-right:39px}
+a.fb_button_xlarge_rtl:active{background-position:right -307px}
+.fb_button_large,
+.fb_button_large_rtl{background-position:left -138px;font-size: 13px;line-height:16px}
+.fb_button_large .fb_button_text{margin-left:24px;padding:2px 6px 4px 6px}
+a.fb_button_large:active{background-position:left -163px}
+.fb_button_large_rtl{background-position:right -346px}
+.fb_button_large_rtl .fb_button_text{margin-right:25px}
+a.fb_button_large_rtl:active{background-position:right -371px}
+.fb_button_medium,
+.fb_button_medium_rtl{background-position:left -188px;font-size: 11px;line-height:14px}
+a.fb_button_medium:active{background-position:left -210px}
+.fb_button_medium_rtl{background-position:right -396px}
+.fb_button_text_rtl,
+.fb_button_medium_rtl .fb_button_text{padding:2px 6px 3px 6px;margin-right:22px}
+a.fb_button_medium_rtl:active{background-position:right -418px}
+.fb_button_small,
+.fb_button_small_rtl{background-position:left -232px;font-size: 10px;line-height:10px}
+.fb_button_small .fb_button_text{padding:2px 6px 3px;margin-left:17px}
+a.fb_button_small:active,
+.fb_button_small:active{background-position:left -250px}
+.fb_button_small_rtl{background-position:right -440px}
+.fb_button_small_rtl .fb_button_text{padding:2px 6px;margin-right:18px}
+a.fb_button_small_rtl:active{background-position:right -458px}
+.fb_share_count_wrapper{position:relative;float:left}
+.fb_share_count{background:#b0b9ec none repeat scroll 0 0;color:#333;font-family:"lucida grande", tahoma, verdana, arial, sans-serif;text-align:center}
+.fb_share_count_inner{background:#e8ebf2;display:block}
+.fb_share_count_right{margin-left:-1px;display:inline-block}
+.fb_share_count_right .fb_share_count_inner{border-top:solid 1px #e8ebf2;border-bottom:solid 1px #b0b9ec;margin:1px 1px 0 1px;font-size: 10px;line-height:10px;padding:2px 6px 3px;font-weight:bold}
+.fb_share_count_top{display:block;letter-spacing:-1px;line-height:34px;margin-bottom:7px;font-size: 22px;border:solid 1px #b0b9ec}
+.fb_share_count_nub_top{border:none;display:block;position:absolute;left:7px;top:35px;margin:0;padding:0;width:6px;height:7px;background-repeat:no-repeat;background-image:url(http://static.ak.fbcdn.net/rsrc.php/v1/yU/r/bSOHtKbCGYI.png)}
+.fb_share_count_nub_right{border:none;display:inline-block;padding:0;width:5px;height:10px;background-repeat:no-repeat;background-image:url(http://static.ak.fbcdn.net/rsrc.php/v1/yX/r/i_oIVTKMYsL.png);vertical-align:top;background-position:right 5px;z-index:10;left:2px;margin:0 2px 0 0;position:relative}
+.fb_share_no_count{display:none}
+.fb_share_size_Small .fb_share_count_right .fb_share_count_inner{font-size: 10px}
+.fb_share_size_Medium .fb_share_count_right .fb_share_count_inner{font-size: 11px;padding:2px 6px 3px;letter-spacing:-1px;line-height:14px}
+.fb_share_size_Large .fb_share_count_right .fb_share_count_inner{font-size: 13px;line-height:16px;padding:2px 6px 4px;font-weight:normal;letter-spacing:-1px}
+.fb_share_count_hidden .fb_share_count_nub_top,
+.fb_share_count_hidden .fb_share_count_top,
+.fb_share_count_hidden .fb_share_count_nub_right,
+.fb_share_count_hidden .fb_share_count_right{visibility:hidden}
+.fb_connect_bar_container div,
+.fb_connect_bar_container span,
+.fb_connect_bar_container a,
+.fb_connect_bar_container img,
+.fb_connect_bar_container strong{background:none;border-spacing:0;border:0;direction:ltr;font-style:normal;font-variant:normal;letter-spacing:normal;line-height:1;margin:0;overflow:visible;padding:0;text-align:left;text-decoration:none;text-indent:0;text-shadow:none;text-transform:none;visibility:visible;white-space:normal;word-spacing:normal;vertical-align:baseline}
+.fb_connect_bar_container{position:fixed;left:0 !important;right:0 !important;height:42px !important;padding:0 25px !important;margin:0 !important;vertical-align:middle !important;border-bottom:1px solid #333 !important;background:#3b5998 !important;z-index:99999999 !important;overflow:hidden !important}
+.fb_connect_bar_container_ie6{position:absolute;top:expression(document.compatMode=="CSS1Compat"? document.documentElement.scrollTop+"px":body.scrollTop+"px")}
+.fb_connect_bar{position:relative;margin:auto;height:100%;width:100%;padding:6px 0 0 0 !important;background:none;color:#fff !important;font-family:"lucida grande", tahoma, verdana, arial, sans-serif !important;font-size: 13px !important;font-style:normal !important;font-variant:normal !important;font-weight:normal !important;letter-spacing:normal !important;line-height:1 !important;text-decoration:none !important;text-indent:0 !important;text-shadow:none !important;text-transform:none !important;white-space:normal !important;word-spacing:normal !important}
+.fb_connect_bar a:hover{color:#fff}
+.fb_connect_bar .fb_profile img{height:30px;width:30px;vertical-align:middle;margin:0 6px 5px 0}
+.fb_connect_bar div a,
+.fb_connect_bar span,
+.fb_connect_bar span a{color:#bac6da;font-size: 11px;text-decoration:none}
+.fb_connect_bar .fb_buttons{float:right;margin-top:7px}
+.fb_edge_widget_with_comment{position:relative;*z-index:1000}
+.fb_edge_widget_with_comment span.fb_edge_comment_widget{position:absolute}
+.fb_edge_widget_with_comment span.fb_send_button_form_widget{z-index:1}
+.fb_edge_widget_with_comment span.fb_send_button_form_widget .FB_Loader{left:0;top:1px;margin-top:6px;margin-left:0;background-position:50% 50%;background-color:#fff;height:150px;width:394px;border:1px #666 solid;border-bottom:2px solid #283e6c;z-index:1}
+.fb_edge_widget_with_comment span.fb_send_button_form_widget.dark .FB_Loader{background-color:#000;border-bottom:2px solid #ccc}
+.fb_edge_widget_with_comment span.fb_send_button_form_widget.siderender
+.FB_Loader{margin-top:0}
+.fbpluginrecommendationsbarleft,
+.fbpluginrecommendationsbarright{position:fixed !important;bottom:0;z-index:999}
+/* @noflip */
+.fbpluginrecommendationsbarleft{left:10px}
+/* @noflip */
+.fbpluginrecommendationsbarright{right:10px}
+</style><style type="text/css">* html #li_ui_li_gen_1331580726924_0 a#li_ui_li_gen_1331580726924_0-link{height:1% !important;}#li_ui_li_gen_1331580726924_0{position:relative !important;overflow:visible !important;display:block !important;}#li_ui_li_gen_1331580726924_0 a#li_ui_li_gen_1331580726924_0-link{border:0 !important;height:20px !important;text-decoration:none !important;padding:0 !important;margin:0 !important;display:inline-block !important;}#li_ui_li_gen_1331580726924_0 a#li_ui_li_gen_1331580726924_0-link:link, #li_ui_li_gen_1331580726924_0 a#li_ui_li_gen_1331580726924_0-link:visited, #li_ui_li_gen_1331580726924_0 a#li_ui_li_gen_1331580726924_0-link:hover, #li_ui_li_gen_1331580726924_0 a#li_ui_li_gen_1331580726924_0-link:active{border:0 !important;text-decoration:none !important;}#li_ui_li_gen_1331580726924_0 a#li_ui_li_gen_1331580726924_0-link:after{content:"." !important;display:block !important;clear:both !important;visibility:hidden !important;line-height:0 !important;height:0 !important;}#li_ui_li_gen_1331580726924_0 #li_ui_li_gen_1331580726924_0-logo{background:url(http://static02.linkedin.com/scds/common/u/img/sprite/sprite_connect_v13.png) 0px -276px no-repeat !important;cursor:pointer !important;border:0 !important;text-indent:-9999em !important;overflow:hidden !important;padding:0 !important;margin:0 !important;position:absolute !important;left:0px !important;top:0px !important;display:block !important;width:20px !important;height:20px !important;float:right !important;}#li_ui_li_gen_1331580726924_0.hovered #li_ui_li_gen_1331580726924_0-logo{background-position:-20px -276px !important;}#li_ui_li_gen_1331580726924_0.clicked #li_ui_li_gen_1331580726924_0-logo, #li_ui_li_gen_1331580726924_0.down #li_ui_li_gen_1331580726924_0-logo{background-position:-40px -276px !important;}.IN-shadowed #li_ui_li_gen_1331580726924_0 #li_ui_li_gen_1331580726924_0-logo{}#li_ui_li_gen_1331580726924_0 #li_ui_li_gen_1331580726924_0-title{color:#333 !important;cursor:pointer !important;display:block !important;white-space:nowrap !important;float:left !important;margin-left:1px !important;vertical-align:top !important;overflow:hidden !important;text-align:center !important;height:18px !important;padding:0 4px 0 23px !important;border:1px solid #000 !important;border-top-color:#E2E2E2 !important;border-right-color:#BFBFBF !important;border-bottom-color:#B9B9B9 !important;border-left-color:#E2E2E2 !important;border-left:0 !important;text-shadow:#FFFFFF -1px 1px 0 !important;line-height:20px !important;border-radius:0 !important;-moz-border-radius:0 !important;border-top-right-radius:2px !important;border-bottom-right-radius:2px !important;-moz-border-radius-topright:2px !important;-moz-border-radius-bottomright:2px !important;background-color:#ECECEC !important;background-image:-moz-linear-gradient(top, #FEFEFE 0%, #ECECEC 100%) !important;}#li_ui_li_gen_1331580726924_0.hovered #li_ui_li_gen_1331580726924_0-title{border:1px solid #000 !important;border-top-color:#ABABAB !important;border-right-color:#9A9A9A !important;border-bottom-color:#787878 !important;border-left-color:#04568B !important;border-left:0 !important;background-color:#EDEDED !important;background-image:-moz-linear-gradient(top, #EDEDED 0%, #DEDEDE 100%) !important;}#li_ui_li_gen_1331580726924_0.clicked #li_ui_li_gen_1331580726924_0-title, #li_ui_li_gen_1331580726924_0.down #li_ui_li_gen_1331580726924_0-title{color:#666 !important;border:1px solid #000 !important;border-top-color:#B6B6B6 !important;border-right-color:#B3B3B3 !important;border-bottom-color:#9D9D9D !important;border-left-color:#49627B !important;border-left:0 !important;background-color:#DEDEDE !important;background-image:-moz-linear-gradient(top, #E3E3E3 0%, #EDEDED 100%) !important;}.IN-shadowed #li_ui_li_gen_1331580726924_0 #li_ui_li_gen_1331580726924_0-title{}.IN-shadowed #li_ui_li_gen_1331580726924_0.hovered #li_ui_li_gen_1331580726924_0-title{}.IN-shadowed #li_ui_li_gen_1331580726924_0.clicked #li_ui_li_gen_1331580726924_0-title, .IN-shadowed #li_ui_li_gen_1331580726924_0.down #li_ui_li_gen_1331580726924_0-title{}#li_ui_li_gen_1331580726924_0 #li_ui_li_gen_1331580726924_0-title-text, #li_ui_li_gen_1331580726924_0 #li_ui_li_gen_1331580726924_0-title-text *{color:#333 !important;font-size:11px !important;font-family:Arial, sans-serif !important;font-weight:bold !important;font-style:normal !important;display:inline-block !important;background:transparent none !important;vertical-align:baseline !important;height:18px !important;line-height:20px !important;float:none !important;}#li_ui_li_gen_1331580726924_0 #li_ui_li_gen_1331580726924_0-title-text strong{font-weight:bold !important;}#li_ui_li_gen_1331580726924_0 #li_ui_li_gen_1331580726924_0-title-text em{font-style:italic !important;}#li_ui_li_gen_1331580726924_0.hovered #li_ui_li_gen_1331580726924_0-title-text, #li_ui_li_gen_1331580726924_0.hovered #li_ui_li_gen_1331580726924_0-title-text *{color:#000 !important;}#li_ui_li_gen_1331580726924_0.clicked #li_ui_li_gen_1331580726924_0-title-text, #li_ui_li_gen_1331580726924_0.down #li_ui_li_gen_1331580726924_0-title-text, #li_ui_li_gen_1331580726924_0.clicked #li_ui_li_gen_1331580726924_0-title-text *, #li_ui_li_gen_1331580726924_0.down #li_ui_li_gen_1331580726924_0-title-text *{color:#666 !important;}#li_ui_li_gen_1331580726924_0 #li_ui_li_gen_1331580726924_0-title #li_ui_li_gen_1331580726924_0-mark{display:inline-block !important;width:0px !important;overflow:hidden !important;}.success #li_ui_li_gen_1331580726924_0 #li_ui_li_gen_1331580726924_0-title{color:#333 !important;border-top-color:#E2E2E2 !important;border-right-color:#BFBFBF !important;border-bottom-color:#B9B9B9 !important;border-left-color:#E2E2E2 !important;background-color:#ECECEC !important;background-image:-moz-linear-gradient(top, #FEFEFE 0%, #ECECEC 100%) !important;}.success #li_ui_li_gen_1331580726924_0 #li_ui_li_gen_1331580726924_0-title-text, .success #li_ui_li_gen_1331580726924_0 #li_ui_li_gen_1331580726924_0-title-text *{color:#333 !important;}.IN-shadowed .success #li_ui_li_gen_1331580726924_0 #li_ui_li_gen_1331580726924_0-title{}.success #li_ui_li_gen_1331580726924_0.hovered #li_ui_li_gen_1331580726924_0-title{color:#000 !important;border-top-color:#ABABAB !important;border-right-color:#9A9A9A !important;border-bottom-color:#787878 !important;border-left-color:#04568B !important;background-color:#EDEDED !important;background-image:-moz-linear-gradient(top, #EDEDED 0%, #DEDEDE 100%) !important;}.success #li_ui_li_gen_1331580726924_0.hovered #li_ui_li_gen_1331580726924_0-title-text, .success #li_ui_li_gen_1331580726924_0.hovered #li_ui_li_gen_1331580726924_0-title-text *{color:#000 !important;}.success #li_ui_li_gen_1331580726924_0.clicked #li_ui_li_gen_1331580726924_0-title, .success #li_ui_li_gen_1331580726924_0.down #li_ui_li_gen_1331580726924_0-title{color:#666 !important;border-top-color:#B6B6B6 !important;border-right-color:#B3B3B3 !important;border-bottom-color:#9D9D9D !important;border-left-color:#49627B !important;background-color:#DEDEDE !important;background-image:-moz-linear-gradient(top, #E3E3E3 0%, #EDEDED 100%) !important;}.success #li_ui_li_gen_1331580726924_0.clicked #li_ui_li_gen_1331580726924_0-title-text, .success #li_ui_li_gen_1331580726924_0.down #li_ui_li_gen_1331580726924_0-title-text, .success #li_ui_li_gen_1331580726924_0.clicked #li_ui_li_gen_1331580726924_0-title-text *, .success #li_ui_li_gen_1331580726924_0.down #li_ui_li_gen_1331580726924_0-title-text *{color:#666 !important;}.IN-shadowed .success #li_ui_li_gen_1331580726924_0.clicked #li_ui_li_gen_1331580726924_0-title, .IN-shadowed .success #li_ui_li_gen_1331580726924_0.down #li_ui_li_gen_1331580726924_0-title{}#li_ui_li_gen_1331580726944_1-container.IN-top {display:inline-block !important;overflow:visible !important;position:relative !important;height:42px !important;line-height:1px !important;cursor:pointer !important;}#li_ui_li_gen_1331580726944_1.IN-top {display:inline-block !important;height:42px !important;width:57px !important;text-align:center !important;background:url(http://static02.linkedin.com/scds/common/u/img/sprite/sprite_connect_v13.png) -150px top no-repeat !important;}#li_ui_li_gen_1331580726944_1-content.IN-top {display:inline !important;font-size:16px !important;color:#04558B !important;font-weight:bold !important;font-family:Arial, sans-serif !important;line-height:34px !important;}#li_ui_li_gen_1331580726944_1-container.IN-hovered #li_ui_li_gen_1331580726944_1.IN-top, #li_ui_li_gen_1331580726944_1-container.IN-clicked #li_ui_li_gen_1331580726944_1.IN-top, #li_ui_li_gen_1331580726944_1-container.IN-down #li_ui_li_gen_1331580726944_1.IN-top {background-position-x:-210px !important;}#li_ui_li_gen_1331580726944_1-container.IN-empty #li_ui_li_gen_1331580726944_1-inner.IN-top {background:url(http://static02.linkedin.com/scds/common/u/img/sprite/sprite_connect_v13.png) 0px -20px no-repeat !important;overflow:hidden !important;margin:5px auto 0 auto !important;width:26px !important;height:26px !important;display:block !important;}#li_ui_li_gen_1331580726944_1-container.IN-empty #li_ui_li_gen_1331580726944_1-content.IN-top {text-indent:-999px !important;display:inline-block !important;}#li_ui_li_gen_1331580726944_1-container.IN-hidden #li_ui_li_gen_1331580726944_1 {display:none !important;}</style><link rel="stylesheet" type="text/css" id="gravatar-card-css" href="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/hovercard.css"><link rel="stylesheet" type="text/css" id="gravatar-card-services-css" href="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/services.css"></head>
+
+
+<body>
+<!-- wrap START -->
+<div id="wrap">
+
+<!-- container START -->
+<div id="container">
+
+<!-- header START -->
+<div id="header">
+
+	<!-- banner START -->
+		<!-- banner END -->
+
+	<div id="caption">
+		<h1 id="title"><a href="http://segfault.in/">segfault.in</a></h1>
+		<div id="tagline">vinod's blog</div>
+	</div>
+
+        <div id="topright">
+                <!--a href="http://www.trafficrevenue.net/register/vinod"><img src="http://www.trafficrevenue.net/b1.gif" width="480" height="60" alt="TrafficRevenue"></a-->
+        </div><!-- Closes topright -->
+
+	<div class="fixed"></div>
+</div>
+<!-- header END -->
+
+<!-- navigation START -->
+<div id="navigation">
+	<!-- menus START -->
+	<ul id="menus">
+		<li class="page_item"><a class="home" title="Home" href="http://segfault.in/">Home</a></li>
+			<li class="cat-item cat-item-81"><a href="http://segfault.in/topic/debianubuntu/" title="View all posts filed under DEBIAN/UBUNTU">DEBIAN/UBUNTU</a>
+</li>
+	<li class="cat-item cat-item-4"><a href="http://segfault.in/topic/freebsd/" title="View all posts filed under FREEBSD">FREEBSD</a>
+</li>
+	<li class="cat-item cat-item-7"><a href="http://segfault.in/topic/how-tos/" title="View all posts filed under HOW-TOS">HOW-TOS</a>
+</li>
+	<li class="cat-item cat-item-8"><a href="http://segfault.in/topic/java/" title="View all posts filed under JAVA">JAVA</a>
+</li>
+	<li class="cat-item cat-item-9"><a href="http://segfault.in/topic/linux/" title="View all posts filed under LINUX">LINUX</a>
+</li>
+	<li class="cat-item cat-item-84"><a href="http://segfault.in/topic/php/" title="View all posts filed under PHP">PHP</a>
+</li>
+	<li class="cat-item cat-item-11"><a href="http://segfault.in/topic/programming/" title="View all posts filed under PROGRAMMING">PROGRAMMING</a>
+</li>
+	<li class="cat-item cat-item-12"><a href="http://segfault.in/topic/python/" title="View all posts filed under PYTHON">PYTHON</a>
+</li>
+	<li class="cat-item cat-item-1"><a href="http://segfault.in/topic/uncategorized/" title="View all posts filed under Uncategorized">Uncategorized</a>
+</li>
+	<li class="cat-item cat-item-14"><a href="http://segfault.in/topic/vim/" title="View all posts filed under VIM">VIM</a>
+</li>
+		<li><a class="lastmenu" href="javascript:void(0);"></a></li>
+	</ul>
+	<!-- menus END -->
+
+	<!-- searchbox START -->
+	<!--div id="searchbox">
+					<form action="http://segfault.in" method="get">
+				<div class="content">
+					<input type="text" class="textfield" name="s" size="24" value="" />
+					<input type="submit" class="button" value="" />
+				</div>
+			</form>
+			</div-->
+<script type="text/javascript">
+//<![CDATA[
+	var searchbox = MGJS.$("searchbox");
+	var searchtxt = MGJS.getElementsByClassName("textfield", "input", searchbox)[0];
+	var searchbtn = MGJS.getElementsByClassName("button", "input", searchbox)[0];
+	var tiptext = "Type text to search here...";
+	if(searchtxt.value == "" || searchtxt.value == tiptext) {
+		searchtxt.className += " searchtip";
+		searchtxt.value = tiptext;
+	}
+	searchtxt.onfocus = function(e) {
+		if(searchtxt.value == tiptext) {
+			searchtxt.value = "";
+			searchtxt.className = searchtxt.className.replace(" searchtip", "");
+		}
+	}
+	searchtxt.onblur = function(e) {
+		if(searchtxt.value == "") {
+			searchtxt.className += " searchtip";
+			searchtxt.value = tiptext;
+		}
+	}
+	searchbtn.onclick = function(e) {
+		if(searchtxt.value == "" || searchtxt.value == tiptext) {
+			return false;
+		}
+	}
+//]]>
+</script>
+	<!-- searchbox END -->
+
+	<div class="fixed"></div>
+</div>
+<!-- navigation END -->
+
+<!-- content START -->
+<div id="content">
+
+	<!-- main START -->
+	<div id="main">
+
+
+	<div id="postpath">
+		<a title="Go to homepage" href="http://segfault.in/">Home</a>
+		 &gt; <a href="http://segfault.in/topic/python/" title="View all posts in PYTHON" rel="category tag">PYTHON</a>		 &gt; Playing With Python And Gmail	</div>
+
+	<div class="post" id="post-1050">
+		<h2>Playing With Python And Gmail</h2>
+		<div class="info">
+			<span class="date">July 28th, 2010</span>
+			<span class="author"><a href="http://segfault.in/author/vinod/" title="Posts by vinod" rel="author">vinod</a></span>									<div class="fixed"></div>
+		</div>
+		<div class="content">
+			<div style="position: absolute; top: 223px; margin-left: -120px;" id="dd_ajax_float"><div class="dd_button_v "><script gapi_processed="true" type="text/javascript" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/plusone_002.js"></script><div style="height: 60px; width: 50px; display: inline-block; text-indent: 0pt; margin: 0pt; padding: 0pt; background: none repeat scroll 0% 0% transparent; border-style: none; float: none; line-height: normal; font-size: 1px; vertical-align: baseline;" id="___plusone_0"><iframe allowtransparency="true" hspace="0" id="I1_1331580726843" marginheight="0" marginwidth="0" name="I1_1331580726843" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/fastbutton.htm" style="position: static; left: 0pt; top: 0pt; width: 50px; margin: 0px; border-style: none; visibility: visible; height: 60px;" tabindex="0" vspace="0" title="+1" frameborder="0" scrolling="no" width="100%"></iframe></div></div><div style="clear:left"></div><div class="dd_button_v "><iframe src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/a.htm" class="buffer-button" style="width: 55px; height: 62px; border: medium none;" name="buffer_button_iframe" id="buffer_button_iframe" scrolling="no"></iframe><script type="text/javascript" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/button.js"></script></div><div style="clear:left"></div><div class="dd_button_v "><script type="text/javascript" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/in.js"></script><span class="IN-widget" style="line-height: 1; vertical-align: baseline; display: inline-block; text-align: center;"><span style="padding: 0pt ! important; margin: 0pt ! important; text-indent: 0pt ! important; display: inline-block ! important; vertical-align: baseline ! important; font-size: 1px ! important;"><span id="li_ui_li_gen_1331580726944_1-container" class="IN-top"><span id="li_ui_li_gen_1331580726944_1" class="IN-top"><span id="li_ui_li_gen_1331580726944_1-inner" class="IN-top"><span id="li_ui_li_gen_1331580726944_1-content" class="IN-top">1</span></span></span></span></span><br><span style="padding: 0pt ! important; margin: 0pt ! important; text-indent: 0pt ! important; display: inline-block ! important; vertical-align: baseline ! important; font-size: 1px ! important;"><span id="li_ui_li_gen_1331580726924_0"><a id="li_ui_li_gen_1331580726924_0-link" href="javascript:void(0);"><span id="li_ui_li_gen_1331580726924_0-logo">in</span><span id="li_ui_li_gen_1331580726924_0-title"><span id="li_ui_li_gen_1331580726924_0-mark"></span><span id="li_ui_li_gen_1331580726924_0-title-text">Share</span></span></a></span></span></span><script type="in/share+init" data-url="http://segfault.in/2010/07/playing-with-python-and-gmail-part-1/" data-counter="top"></script></div><div style="clear:left"></div><div class="dd_button_v "><script src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/all.js"></script><fb:like class=" fb_edge_widget_with_comment fb_iframe_widget" href="http%3A%2F%2Fsegfault.in%2F2010%2F07%2Fplaying-with-python-and-gmail-part-1%2F" send="false" show_faces="false" layout="box_count" width="50"><span><iframe src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/like.htm" class="fb_ltr" title="Like this content on Facebook." style="border: medium none; overflow: hidden; height: 62px; width: 55px;" name="f3c7eeeea6fde88" id="f2afb310849db" scrolling="no"></iframe></span></fb:like></div><div style="clear:left"></div><div class="dd_button_v "><script src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/hostedbadge.htm"></script><iframe id="iframe-stmblpn-widget-1" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/a_002.htm" style="overflow: hidden; margin: 0pt; padding: 0pt; border: 0pt none;" allowtransparency="true" frameborder="0" height="60" scrolling="no" width="50"></iframe> <script type="text/javascript">   (function() {     var li = document.createElement('script'); li.type = 'text/javascript'; li.async = true;     li.src = window.location.protocol + '//platform.stumbleupon.com/1/widgets.js';     var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(li, s);   })(); </script></div><div style="clear:left"></div><div class="dd_button_v "><div class="dd_delicious_normal_image dd_delicious"><a class="dd_delicious_normal_image" href="http://delicious.com/save" onclick="window.open('http://delicious.com/save?v=5&amp;noui&amp;jump=close&amp;url='+encodeURIComponent('http://segfault.in/2010/07/playing-with-python-and-gmail-part-1/')+'&amp;title='+encodeURIComponent('Playing With Python And Gmail'),'delicious', 'toolbar=no,width=550,height=550'); return false;"><span id="DD_DELICIOUS_AJAX_POST_ID"><div style="padding-top:3px">0</div></span></a></div></div><div style="clear:left"></div><div id="dd_name"><a href="http://bufferapp.com/diggdigg" target="_blank">Digg Digg</a></div></div><div class="dd_content_wrap"><p><img class="alignleft size-full wp-image-273" title="python" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/python.png" alt="python" height="128" width="128">
+ In addition to its web interface Google also provides access via IMAP. 
+The python imaplib module defines three classes, IMAP4, IMAP4_SSL and 
+IMAP4_stream, which encapsulate a connection to an IMAP4 server and 
+implement a large subset of the IMAP4rev1 client protocol as defined in 
+RFC 2060.</p>
+<p>The IMAP4 class implements the actual IMAP4 protocol. The connection 
+is created and protocol version (IMAP4 or IMAP4rev1) is determined when 
+the instance is initialized.</p>
+<p><strong>Getting started with Python Imaplib</strong><br>
+To start with, we will create a simple python program to login to Gmail via IMAP.</p>
+
+<div class="wp_syntax"><div class="code"><pre class="python" style="font-family:monospace;"><span style="color: #ff7700;font-weight:bold;">import</span> <span style="color: #dc143c;">imaplib</span>
+&nbsp;
+IMAP_SERVER=<span style="color: #483d8b;">'imap.gmail.com'</span>
+IMAP_PORT=<span style="color: #ff4500;">993</span>
+&nbsp;
+M = <span style="color: #dc143c;">imaplib</span>.<span style="color: black;">IMAP4_SSL</span><span style="color: black;">(</span>IMAP_SERVER, IMAP_PORT<span style="color: black;">)</span>
+rc, resp = M.<span style="color: black;">login</span><span style="color: black;">(</span><span style="color: #483d8b;">'username@gmail.com'</span>, <span style="color: #483d8b;">'pa$$word'</span><span style="color: black;">)</span>
+<span style="color: #ff7700;font-weight:bold;">print</span> rc, resp
+&nbsp;
+M.<span style="color: black;">logout</span><span style="color: black;">(</span><span style="color: black;">)</span></pre></div></div>
+
+<p>IMAP4.IMAP4_SSL is a subclass derived from IMAP4 that connects over 
+an SSL encrypted socket (to use this class you need a socket module that
+ was compiled with SSL support). If host is not specified, ” (the local 
+host) is used. If port is omitted, the standard IMAP4-over-SSL port 
+(993) is used. keyfile and certfile are also optional – they can contain
+ a PEM formatted private key and certificate chain file for the SSL 
+connection.</p>
+<p>If authentication is successful the output will be:</p>
+<pre>OK ['username@gmail.com authenticated (Success)']</pre>
+<p>As part of our exercise we will be writing may usefull functions. It 
+is good to create a python class file to put our functions so that at 
+the end of our exercise we will have a cool python gmail library. Lets 
+create a pygmail.py</p>
+
+<div class="wp_syntax"><div class="code"><pre class="python" style="font-family:monospace;"><span style="color: #ff7700;font-weight:bold;">import</span> <span style="color: #dc143c;">imaplib</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">class</span> pygmail:
+  <span style="color: #ff7700;font-weight:bold;">def</span> <span style="color: #0000cd;">__init__</span><span style="color: black;">(</span><span style="color: #008000;">self</span><span style="color: black;">)</span>:
+    <span style="color: #008000;">self</span>.<span style="color: black;">IMAP_SERVER</span>=<span style="color: #483d8b;">'imap.gmail.com'</span>
+    <span style="color: #008000;">self</span>.<span style="color: black;">IMAP_PORT</span>=<span style="color: #ff4500;">993</span>
+    <span style="color: #008000;">self</span>.<span style="color: black;">M</span> = <span style="color: #008000;">None</span>
+    <span style="color: #008000;">self</span>.<span style="color: black;">response</span> = <span style="color: #008000;">None</span>
+&nbsp;
+  <span style="color: #ff7700;font-weight:bold;">def</span> login<span style="color: black;">(</span><span style="color: #008000;">self</span>, username, password<span style="color: black;">)</span>:
+    <span style="color: #008000;">self</span>.<span style="color: black;">M</span> = <span style="color: #dc143c;">imaplib</span>.<span style="color: black;">IMAP4_SSL</span><span style="color: black;">(</span><span style="color: #008000;">self</span>.<span style="color: black;">IMAP_SERVER</span>, <span style="color: #008000;">self</span>.<span style="color: black;">IMAP_PORT</span><span style="color: black;">)</span>
+    rc, <span style="color: #008000;">self</span>.<span style="color: black;">response</span> = <span style="color: #008000;">self</span>.<span style="color: black;">M</span>.<span style="color: black;">login</span><span style="color: black;">(</span>username, password<span style="color: black;">)</span>
+    <span style="color: #ff7700;font-weight:bold;">return</span> rc
+&nbsp;
+  <span style="color: #ff7700;font-weight:bold;">def</span> logout<span style="color: black;">(</span><span style="color: #008000;">self</span><span style="color: black;">)</span>:
+    <span style="color: #008000;">self</span>.<span style="color: black;">M</span>.<span style="color: black;">logout</span><span style="color: black;">(</span><span style="color: black;">)</span></pre></div></div>
+
+
+
+<div class="wp_syntax"><div class="code"><pre class="python" style="font-family:monospace;">g = pygmail<span style="color: black;">(</span><span style="color: black;">)</span>
+g.<span style="color: black;">login</span><span style="color: black;">(</span><span style="color: #483d8b;">'username@gmail.com'</span>, <span style="color: #483d8b;">'pa$$word'</span><span style="color: black;">)</span>
+<span style="color: #ff7700;font-weight:bold;">print</span> g.<span style="color: black;">response</span></pre></div></div>
+
+<p><strong>Listing Mailboxes</strong><br>
+The IMAP4.list() function list mailbox names in directory matching 
+pattern. The directory defaults to the top-level mail folder, and 
+pattern defaults to match anything. Returned data contains a list of 
+LIST responses.</p>
+<p>Add the below function to our pygmial.py</p>
+
+<div class="wp_syntax"><div class="code"><pre class="python" style="font-family:monospace;"><span style="color: #ff7700;font-weight:bold;">def</span> get_mailboxes<span style="color: black;">(</span><span style="color: #008000;">self</span><span style="color: black;">)</span>:
+  rc, <span style="color: #008000;">self</span>.<span style="color: black;">response</span> = <span style="color: #008000;">self</span>.<span style="color: black;">M</span>.<span style="color: #008000;">list</span><span style="color: black;">(</span><span style="color: black;">)</span>
+  <span style="color: #ff7700;font-weight:bold;">for</span> item <span style="color: #ff7700;font-weight:bold;">in</span> <span style="color: #008000;">self</span>.<span style="color: black;">response</span>:
+    <span style="color: #008000;">self</span>.<span style="color: black;">mailboxes</span>.<span style="color: black;">append</span><span style="color: black;">(</span>item.<span style="color: black;">split</span><span style="color: black;">(</span><span style="color: black;">)</span><span style="color: black;">[</span>-<span style="color: #ff4500;">1</span><span style="color: black;">]</span><span style="color: black;">)</span>
+  <span style="color: #ff7700;font-weight:bold;">return</span> rc</pre></div></div>
+
+<p>Use:</p>
+
+<div class="wp_syntax"><div class="code"><pre class="python" style="font-family:monospace;">g.<span style="color: black;">get_mailboxes</span><span style="color: black;">(</span><span style="color: black;">)</span>
+<span style="color: #ff7700;font-weight:bold;">for</span> item <span style="color: #ff7700;font-weight:bold;">in</span> g.<span style="color: black;">mailboxes</span>:
+  <span style="color: #ff7700;font-weight:bold;">print</span> item</pre></div></div>
+
+<p>This will output your Gmail mailboxes</p>
+<pre>"INBOX"
+"Sent"
+"Trash"
+"/"
+"[Gmail]/All
+"[Gmail]/Drafts"
+"[Gmail]/Sent
+"[Gmail]/Spam"
+"[Gmail]/Starred"
+"[Gmail]/Trash"
+"freebsd-net"
+"fsug-tvm"
+"openflow"
+</pre>
+<p><strong>Creating, Renaming, Deleting Mailboxes</strong><br>
+IMAP4.create, IMAP4.rename, IMAP4.delete functions will create, rename, delete the mailboxes respectively.<br>
+Lets add three more functions to out lib.</p>
+
+<div class="wp_syntax"><div class="code"><pre class="python" style="font-family:monospace;"><span style="color: #ff7700;font-weight:bold;">def</span> rename_mailbox<span style="color: black;">(</span><span style="color: #008000;">self</span>, oldmailbox, newmailbox<span style="color: black;">)</span>:
+  rc, <span style="color: #008000;">self</span>.<span style="color: black;">response</span> = <span style="color: #008000;">self</span>.<span style="color: black;">M</span>.<span style="color: black;">rename</span><span style="color: black;">(</span>oldmailbox, newmailbox<span style="color: black;">)</span>
+  <span style="color: #ff7700;font-weight:bold;">return</span> rc
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">def</span> create_mailbox<span style="color: black;">(</span><span style="color: #008000;">self</span>, <span style="color: #dc143c;">mailbox</span><span style="color: black;">)</span>:
+  rc, <span style="color: #008000;">self</span>.<span style="color: black;">response</span> = <span style="color: #008000;">self</span>.<span style="color: black;">M</span>.<span style="color: black;">create</span><span style="color: black;">(</span><span style="color: #dc143c;">mailbox</span><span style="color: black;">)</span>
+  <span style="color: #ff7700;font-weight:bold;">return</span> rc
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">def</span> delete_mailbox<span style="color: black;">(</span><span style="color: #008000;">self</span>, <span style="color: #dc143c;">mailbox</span><span style="color: black;">)</span>:
+  rc, <span style="color: #008000;">self</span>.<span style="color: black;">response</span> = <span style="color: #008000;">self</span>.<span style="color: black;">M</span>.<span style="color: black;">delete</span><span style="color: black;">(</span><span style="color: #dc143c;">mailbox</span><span style="color: black;">)</span>
+  <span style="color: #ff7700;font-weight:bold;">return</span> rc</pre></div></div>
+
+<p><strong>Get Mail Count</strong><br>
+The IMAP4.select function select a mailbox. Returned data is the count 
+of messages in mailbox (EXISTS response). The default mailbox is 
+'INBOX'. If the readonly flag is set, modifications to the mailbox are 
+not allowed.</p>
+<p>Add the get_mail_count function to out Python class.</p>
+
+<div class="wp_syntax"><div class="code"><pre class="python" style="font-family:monospace;">  <span style="color: #ff7700;font-weight:bold;">def</span> get_mail_count<span style="color: black;">(</span><span style="color: #008000;">self</span>, folder=<span style="color: #483d8b;">'Inbox'</span><span style="color: black;">)</span>:
+    rc, count = <span style="color: #008000;">self</span>.<span style="color: black;">M</span>.<span style="color: #dc143c;">select</span><span style="color: black;">(</span>folder<span style="color: black;">)</span>
+    <span style="color: #ff7700;font-weight:bold;">return</span> count<span style="color: black;">[</span><span style="color: #ff4500;">0</span><span style="color: black;">]</span></pre></div></div>
+
+<p>Output:</p>
+<pre>14581</pre>
+<p>You can specify your mailbox also.</p>
+
+<div class="wp_syntax"><div class="code"><pre class="python" style="font-family:monospace;">g.<span style="color: black;">get_mail_count</span><span style="color: black;">(</span><span style="color: #483d8b;">'mailbox'</span><span style="color: black;">)</span></pre></div></div>
+
+<p><strong>Get Unread Mail Count</strong><br>
+The IMAP4.status() function request named status conditions for mailbox. The standard defines these status conditions:</p>
+<p><strong>MESSAGES</strong> - The number of messages in the mailbox.<br>
+<strong>RECENT</strong> - The number of messages with the Recent flag set.<br>
+<strong>UIDNEXT</strong> - The next unique identifier value of the mailbox.<br>
+<strong>UIDVALIDITY</strong> - The unique identifier validity value of the mailbox.<br>
+<strong>UNSEEN</strong> - The number of messages which do not have the Seen flag set.</p>
+<p>Using the <strong>UNSEEN</strong> condition will return total unread messages in Inbox.</p>
+<p>Lets define a function to get unread mail count in our pygmail.py.</p>
+
+<div class="wp_syntax"><div class="code"><pre class="python" style="font-family:monospace;">  <span style="color: #ff7700;font-weight:bold;">def</span> get_unread_count<span style="color: black;">(</span><span style="color: #008000;">self</span>, folder=<span style="color: #483d8b;">'Inbox'</span><span style="color: black;">)</span>:
+    rc, message = <span style="color: #008000;">self</span>.<span style="color: black;">M</span>.<span style="color: black;">status</span><span style="color: black;">(</span>folder, <span style="color: #483d8b;">"(UNSEEN)"</span><span style="color: black;">)</span>
+    unreadCount = <span style="color: #dc143c;">re</span>.<span style="color: black;">search</span><span style="color: black;">(</span><span style="color: #483d8b;">"UNSEEN (<span style="color: #000099; font-weight: bold;">\d</span>+)"</span>, message<span style="color: black;">[</span><span style="color: #ff4500;">0</span><span style="color: black;">]</span><span style="color: black;">)</span>.<span style="color: black;">group</span><span style="color: black;">(</span><span style="color: #ff4500;">1</span><span style="color: black;">)</span>
+    <span style="color: #ff7700;font-weight:bold;">return</span> unreadCount</pre></div></div>
+
+<p>Output:</p>
+<pre>2
+</pre>
+<p>OK, enough for a start. In the next parts of this article I will 
+explain sending, searching, retrieving mails from Gmail via Python. So 
+dont forget to subscribe <img src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/icon_smile.gif" alt=":-)" class="wp-smiley"> </p>
+<p>I am pushing our small Python Gmail library to github hopefully useful to someone.<br>
+PyGmail: <a href="http://github.com/vinod85/pygmail">http://github.com/vinod85/pygmail</a></p>
+</div><style type="text/css" media="screen">#dd_ajax_float{
+	background:none repeat scroll 0 0 #FFFFFF;
+	border:1px solid #DDDDDD;
+	float:left;
+	margin-left:-120px;
+	margin-right:10px;
+	margin-top:10px;
+	position:absolute;
+	z-index:9999;
+}</style><script type="text/javascript">jQuery(document).ready(function($){
+
+	var $postShare = $('#dd_ajax_float');
+	
+	if($('.dd_content_wrap').length > 0){
+	
+		var descripY = parseInt($('.dd_content_wrap').offset().top) - 20;
+		var pullX = $postShare.css('margin-left');
+	
+		$(window).scroll(function () { 
+		  
+			var scrollY = $(window).scrollTop();
+			var fixedShare = $postShare.css('position') == 'fixed';
+			
+			if($('#dd_ajax_float').length > 0){
+			
+				if ( scrollY > descripY && !fixedShare ) {
+					$postShare.stop().css({
+						position: 'fixed',
+						top: 16
+					});
+				} else if ( scrollY < descripY && fixedShare ) {
+					$postShare.css({
+						position: 'absolute',
+						top: descripY,
+						marginLeft: pullX
+					});
+				}
+				
+			}
+	
+		});
+	}
+});</script><script type="text/javascript"> jQuery(document).ready(function($) {
+	
+		if($(window).width()> 790){ 
+			$('#dd_ajax_float').show()
+		}else{
+			$('#dd_ajax_float').hide()
+		}
+
+		$(window).resize(function() { 
+			
+			if($(window).width()> 790){ 
+				$('#dd_ajax_float').show()
+			}else{
+				$('#dd_ajax_float').hide()
+			}
+			
+		});  
+
+	}); ;</script>
+<div style="font-size:0px;height:0px;line-height:0px;margin:0;padding:0;clear:both"></div><div class="snap_nopreview sharing robots-nocontent"><ul><li class="sharing_label">Share this:</li><li class="share-google-plus-1 share-regular"><div class="googleplus1_button"><div style="height: 15px; width: 70px; display: inline-block; text-indent: 0pt; margin: 0pt; padding: 0pt; background: none repeat scroll 0% 0% transparent; border-style: none; float: none; line-height: normal; font-size: 1px; vertical-align: baseline;" id="___plusone_1"><iframe allowtransparency="true" hspace="0" id="I2_1331580726863" marginheight="0" marginwidth="0" name="I2_1331580726863" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/fastbutton_002.htm" style="position: static; left: 0pt; top: 0pt; width: 70px; margin: 0px; border-style: none; visibility: visible; height: 15px;" tabindex="0" vspace="0" title="+1" frameborder="0" scrolling="no" width="100%"></iframe></div></div></li><li class="share-facebook share-regular"><div class="like_button"><iframe src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/like_002.htm" style="border: medium none; overflow: hidden; width: 96px; height: 21px;" allowtransparency="true" frameborder="0" scrolling="no"></iframe></div></li><li class="share-end"></li></ul><div class="sharing-clear"></div></div><p>Related posts:</p><ol>
+<li><a href="http://segfault.in/2010/07/check-your-imap-quota-using-python-imaplib/" rel="bookmark" title="Check Your IMAP Quota Using Python Imaplib">Check Your IMAP Quota Using Python Imaplib</a></li>
+<li><a href="http://segfault.in/2010/07/reveal-invisible-mode-friends-in-your-gtalk-buddy-list/" rel="bookmark" title="Catch Invisible Friends On GTalk The Python Way">Catch Invisible Friends On GTalk The Python Way</a></li>
+</ol>			<div class="fixed"></div>
+		</div>
+		<div class="under">
+			<span class="categories">Categories: </span><span><a href="http://segfault.in/topic/python/" title="View all posts in PYTHON" rel="category tag">PYTHON</a></span>			<span class="tags">Tags: </span><span><a href="http://segfault.in/tag/gmail/" rel="tag">gmail</a>, <a href="http://segfault.in/tag/ilb/" rel="tag">ilb</a></span>		</div>
+	</div>
+
+	<!-- related posts START -->
+	<div id="related_posts"><ul class="related_post"><li><a href="http://segfault.in/2010/12/sending-gmail-from-python/" title="Sending Emails Via Gmail SMTP With Python">Sending Emails Via Gmail SMTP With Python</a></li><li><a href="http://segfault.in/2010/08/playing-with-python-and-gmail-part-2/" title="Playing With Python And Gmail – Part 2">Playing With Python And Gmail – Part 2</a></li><li><a href="http://segfault.in/2010/07/reveal-invisible-mode-friends-in-your-gtalk-buddy-list/" title="Catch Invisible Friends On GTalk The Python Way">Catch Invisible Friends On GTalk The Python Way</a></li><li><a href="http://segfault.in/2010/07/check-your-imap-quota-using-python-imaplib/" title="Check Your IMAP Quota Using Python Imaplib">Check Your IMAP Quota Using Python Imaplib</a></li></ul></div><div class="fixed"></div>	<!-- related posts END -->
+
+	<script type="text/javascript" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/comment.js"></script>
+
+
+
+<div id="comments">
+
+<div id="cmtswitcher">
+			<a id="commenttab" class="curtab" href="javascript:void(0);" onclick="MGJS.switchTab('thecomments,commentnavi', 'thetrackbacks', 'commenttab', 'curtab', 'trackbacktab', 'tab');">Comments (8)</a>
+		<a id="trackbacktab" class="tab" href="javascript:void(0);" onclick="MGJS.switchTab('thetrackbacks', 'thecomments,commentnavi', 'trackbacktab', 'curtab', 'commenttab', 'tab');">Trackbacks (1)</a>
+					<span class="addtrackback"><a href="http://segfault.in/2010/07/playing-with-python-and-gmail-part-1/trackback/">Trackback</a></span>
+		<div class="fixed"></div>
+</div>
+
+<div id="commentlist">
+	<!-- comments START -->
+	<ol id="thecomments">
+		<li class="comment regularcomment" id="comment-99">
+		<div class="author">
+			<div class="pic">
+				<img id="grav-d8a9170ec498326fc4774635f0e9e336-0" alt="" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/d8a9170ec498326fc4774635f0e9e336.jpg" class="avatar avatar-32 photo grav-hashed grav-hijack" height="32" width="32">			</div>
+			<div class="name">
+									<span id="commentauthor-99">
+				
+				zoobert
+									</span>
+							</div>
+		</div>
+
+		<div class="info">
+			<div class="date">
+				July 29th, 2010 at 13:20					 | <a href="#comment-99">#1</a>
+			</div>
+			<div class="act">
+				<a href="javascript:void(0);" onclick="MGJS_CMT.reply('commentauthor-99', 'comment-99', 'comment');">Reply</a> | 
+				<a href="javascript:void(0);" onclick="MGJS_CMT.quote('commentauthor-99', 'comment-99', 'commentbody-99', 'comment');">Quote</a>
+							</div>
+			<div class="fixed"></div>
+			<div class="content">
+				
+				<div id="commentbody-99">
+					<p>What would be nice is how to use the gmail api to activate some of the options like forwarding.</p>
+<p>I would like to have a cron that activate the forwarding of gmail 
+emails to my work account that is link to my blackberry in the evening 
+when I am commuting home.</p>
+<p>Some examples on how to play with the API would be beneficial.</p>
+				</div>
+			</div>
+		</div>
+		<div class="fixed"></div>
+
+</li>
+	<li class="comment regularcomment" id="comment-100">
+		<div class="author">
+			<div class="pic">
+				<img id="grav-2741a8eedd8a624abd73021c7d67bd14-0" alt="" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/2741a8eedd8a624abd73021c7d67bd14.png" class="avatar avatar-32 photo grav-hashed grav-hijack" height="32" width="32">			</div>
+			<div class="name">
+									<a id="commentauthor-100" class="url" href="http://blog.flynnguy.com/" rel="external nofollow">
+				
+				Chris
+									</a>
+							</div>
+		</div>
+
+		<div class="info">
+			<div class="date">
+				July 30th, 2010 at 03:13					 | <a href="#comment-100">#2</a>
+			</div>
+			<div class="act">
+				<a href="javascript:void(0);" onclick="MGJS_CMT.reply('commentauthor-100', 'comment-100', 'comment');">Reply</a> | 
+				<a href="javascript:void(0);" onclick="MGJS_CMT.quote('commentauthor-100', 'comment-100', 'commentbody-100', 'comment');">Quote</a>
+							</div>
+			<div class="fixed"></div>
+			<div class="content">
+				
+				<div id="commentbody-100">
+					<p>Great article, one code typo…</p>
+<p>def logout(): should probably be def logout(self):</p>
+				</div>
+			</div>
+		</div>
+		<div class="fixed"></div>
+
+<ul class="children">
+	<li class="comment regularcomment" id="comment-101">
+		<div class="author">
+			<div class="pic">
+				<img id="grav-0560302f3a88ab2b56f74c28fe039470-0" alt="" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/0560302f3a88ab2b56f74c28fe039470.jpg" class="avatar avatar-32 photo grav-hashed grav-hijack" height="32" width="32">			</div>
+			<div class="name">
+									<a id="commentauthor-101" class="url" href="http://segfault.in/" rel="external nofollow">
+				
+				segfault
+									</a>
+							</div>
+		</div>
+
+		<div class="info">
+			<div class="date">
+				July 30th, 2010 at 14:19					 | <a href="#comment-101">#3</a>
+			</div>
+			<div class="act">
+				<a href="javascript:void(0);" onclick="MGJS_CMT.reply('commentauthor-101', 'comment-101', 'comment');">Reply</a> | 
+				<a href="javascript:void(0);" onclick="MGJS_CMT.quote('commentauthor-101', 'comment-101', 'commentbody-101', 'comment');">Quote</a>
+							</div>
+			<div class="fixed"></div>
+			<div class="content">
+				
+				<div id="commentbody-101">
+					<p>@Chris</p>
+<p>Thanks for pointing that out.</p>
+				</div>
+			</div>
+		</div>
+		<div class="fixed"></div>
+
+</li>
+</ul>
+</li>
+	<li class="comment regularcomment" id="comment-102">
+		<div class="author">
+			<div class="pic">
+				<img id="grav-cad882de941cfa85b1533fe8decebad5-0" alt="" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/cad882de941cfa85b1533fe8decebad5.png" class="avatar avatar-32 photo grav-hashed grav-hijack" height="32" width="32">			</div>
+			<div class="name">
+									<span id="commentauthor-102">
+				
+				Rohan Perera
+									</span>
+							</div>
+		</div>
+
+		<div class="info">
+			<div class="date">
+				August 11th, 2010 at 09:14					 | <a href="#comment-102">#4</a>
+			</div>
+			<div class="act">
+				<a href="javascript:void(0);" onclick="MGJS_CMT.reply('commentauthor-102', 'comment-102', 'comment');">Reply</a> | 
+				<a href="javascript:void(0);" onclick="MGJS_CMT.quote('commentauthor-102', 'comment-102', 'commentbody-102', 'comment');">Quote</a>
+							</div>
+			<div class="fixed"></div>
+			<div class="content">
+				
+				<div id="commentbody-102">
+					<p>Do you have a method to retrieve the following from an email message:</p>
+<p>1) subject<br>
+2) author<br>
+3) message of the email</p>
+<p>Thanks<br>
+Rohan</p>
+				</div>
+			</div>
+		</div>
+		<div class="fixed"></div>
+
+<ul class="children">
+	<li class="comment regularcomment" id="comment-103">
+		<div class="author">
+			<div class="pic">
+				<img id="grav-0560302f3a88ab2b56f74c28fe039470-1" alt="" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/0560302f3a88ab2b56f74c28fe039470.jpg" class="avatar avatar-32 photo grav-hashed grav-hijack" height="32" width="32">			</div>
+			<div class="name">
+									<a id="commentauthor-103" class="url" href="http://segfault.in/" rel="external nofollow">
+				
+				segfault
+									</a>
+							</div>
+		</div>
+
+		<div class="info">
+			<div class="date">
+				August 11th, 2010 at 11:39					 | <a href="#comment-103">#5</a>
+			</div>
+			<div class="act">
+				<a href="javascript:void(0);" onclick="MGJS_CMT.reply('commentauthor-103', 'comment-103', 'comment');">Reply</a> | 
+				<a href="javascript:void(0);" onclick="MGJS_CMT.quote('commentauthor-103', 'comment-103', 'commentbody-103', 'comment');">Quote</a>
+							</div>
+			<div class="fixed"></div>
+			<div class="content">
+				
+				<div id="commentbody-103">
+					<p>Yes. the below code will get the very first mail in your gmail inbox.</p>
+<p>from email.parser import HeaderParser</p>
+<p>data = M.FETCH(1, ‘(RFC822)’)<br>
+header_data = data[1][0][1]<br>
+parser = HeaderParser()<br>
+msg = parser.parsestr(header_data)</p>
+<p>print msg['From']<br>
+print msg['To']<br>
+print msg['Subject']</p>
+<p># get content<br>
+for part in msg.walk():<br>
+  print part.get_content_type()<br>
+  print part.get_payload()</p>
+<p>hope this help.</p>
+				</div>
+			</div>
+		</div>
+		<div class="fixed"></div>
+
+</li>
+</ul>
+</li>
+	<li class="comment regularcomment" id="comment-105">
+		<div class="author">
+			<div class="pic">
+				<img id="grav-7aad32dfb6c3f8931bb3a65c1f79ba05-0" alt="" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/7aad32dfb6c3f8931bb3a65c1f79ba05.png" class="avatar avatar-32 photo grav-hashed grav-hijack" height="32" width="32">			</div>
+			<div class="name">
+									<a id="commentauthor-105" class="url" href="http://nil/" rel="external nofollow">
+				
+				mohammed mansoor kpa
+									</a>
+							</div>
+		</div>
+
+		<div class="info">
+			<div class="date">
+				September 23rd, 2010 at 17:28					 | <a href="#comment-105">#6</a>
+			</div>
+			<div class="act">
+				<a href="javascript:void(0);" onclick="MGJS_CMT.reply('commentauthor-105', 'comment-105', 'comment');">Reply</a> | 
+				<a href="javascript:void(0);" onclick="MGJS_CMT.quote('commentauthor-105', 'comment-105', 'commentbody-105', 'comment');">Quote</a>
+							</div>
+			<div class="fixed"></div>
+			<div class="content">
+				
+				<div id="commentbody-105">
+					<p>its more helpful<br>
+thanks..<br>
+using ur code,only selected mails are retrieved but not other…<br>
+check that…</p>
+				</div>
+			</div>
+		</div>
+		<div class="fixed"></div>
+
+</li>
+	<li class="comment regularcomment" id="comment-341">
+		<div class="author">
+			<div class="pic">
+				<img id="grav-f9185209afd93344d20150b6a24bfc40-0" alt="" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/f9185209afd93344d20150b6a24bfc40.png" class="avatar avatar-32 photo grav-hashed grav-hijack" height="32" width="32">			</div>
+			<div class="name">
+									<a id="commentauthor-341" class="url" href="http://www.estebanfeldman.com.ar/" rel="external nofollow">
+				
+				Esteban
+									</a>
+							</div>
+		</div>
+
+		<div class="info">
+			<div class="date">
+				December 4th, 2010 at 09:20					 | <a href="#comment-341">#7</a>
+			</div>
+			<div class="act">
+				<a href="javascript:void(0);" onclick="MGJS_CMT.reply('commentauthor-341', 'comment-341', 'comment');">Reply</a> | 
+				<a href="javascript:void(0);" onclick="MGJS_CMT.quote('commentauthor-341', 'comment-341', 'commentbody-341', 'comment');">Quote</a>
+							</div>
+			<div class="fixed"></div>
+			<div class="content">
+				
+				<div id="commentbody-341">
+					<p>Is there any way to download attachments? Thanks for your post</p>
+				</div>
+			</div>
+		</div>
+		<div class="fixed"></div>
+
+</li>
+	<li class="comment regularcomment" id="comment-2538">
+		<div class="author">
+			<div class="pic">
+				<img id="grav-f3a083175d83b8b482d361878ab29768-0" alt="" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/f3a083175d83b8b482d361878ab29768.jpg" class="avatar avatar-32 photo grav-hashed grav-hijack" height="32" width="32">			</div>
+			<div class="name">
+									<span id="commentauthor-2538">
+				
+				crinus
+									</span>
+							</div>
+		</div>
+
+		<div class="info">
+			<div class="date">
+				February 11th, 2011 at 20:14					 | <a href="#comment-2538">#8</a>
+			</div>
+			<div class="act">
+				<a href="javascript:void(0);" onclick="MGJS_CMT.reply('commentauthor-2538', 'comment-2538', 'comment');">Reply</a> | 
+				<a href="javascript:void(0);" onclick="MGJS_CMT.quote('commentauthor-2538', 'comment-2538', 'commentbody-2538', 'comment');">Quote</a>
+							</div>
+			<div class="fixed"></div>
+			<div class="content">
+				
+				<div id="commentbody-2538">
+					<p>You got a really great tutorial here. And also taught me Python, by the way!</p>
+<p>It’s nice doing code since I’ve been an avid coder in the past days, but<br>
+nothing inspired for long time. Email fetching and perhaps visualization<br>
+is one thing that interests me. With this tut, I got the Python basics as well. </p>
+<p>Thanks!</p>
+				</div>
+			</div>
+		</div>
+		<div class="fixed"></div>
+
+</li>
+	</ol>
+	<!-- comments END -->
+
+
+	<!-- trackbacks START -->
+			<ol id="thetrackbacks">
+												<li class="trackback">
+						<div class="date">
+							August 19th, 2010 at 14:55							 | <a href="#comment-104">#1</a>
+						</div>
+						<div class="act">
+													</div>
+						<div class="fixed"></div>
+						<div class="title">
+							<a href="http://segfault.in/2010/08/playing-with-python-and-gmail-part-2/">
+								Playing With Python And Gmail – Part 2							</a>
+						</div>
+					</li>
+				
+					</ol>
+		<div class="fixed"></div>
+	<!-- trackbacks END -->
+</div>
+
+</div>
+
+	<div class="messagebox">
+		Comments are closed.	</div>
+
+	<div id="postnavi">
+		<span class="prev"><a href="http://segfault.in/2010/08/playing-with-python-and-gmail-part-2/" rel="next">Playing With Python And Gmail – Part 2</a></span>
+		<span class="next"><a href="http://segfault.in/2010/07/freebsd-get-cpu-memory-information/" rel="prev">FreeBSD Get CPU &amp; Memory Information</a></span>
+		<div class="fixed"></div>
+	</div>
+
+
+	</div>
+	<!-- main END -->
+
+	
+<!-- sidebar START -->
+<div id="sidebar">
+
+<!-- sidebar north START -->
+<div id="northsidebar" class="sidebar">
+
+	<!-- feeds -->
+	<!--div class="widget widget_feeds">
+		<div class="content">
+			<div id="subscribe">
+				<a rel="external nofollow" id="feedrss" title="Subscribe to this blog..." href="http://segfault.in/feed/"><abbr title="Really Simple Syndication">RSS</abbr></a>
+									<ul id="feed_readers">
+						<li id="google_reader"><a rel="external nofollow" class="reader" title="Subscribe with Google" href="http://fusion.google.com/add?feedurl=http://segfault.in/feed/"><span>Google</span></a></li>
+						<li id="youdao_reader"><a rel="external nofollow" class="reader" title="Subscribe with Youdao" href="http://reader.youdao.com/#url=http://segfault.in/feed/"><span>Youdao</span></a></li>
+						<li id="xianguo_reader"><a rel="external nofollow" class="reader" title="Subscribe with Xian Guo" href="http://www.xianguo.com/subscribe.php?url=http://segfault.in/feed/"><span>Xian Guo</span></a></li>
+						<li id="zhuaxia_reader"><a rel="external nofollow" class="reader" title="Subscribe with Zhua Xia" href="http://www.zhuaxia.com/add_channel.php?url=http://segfault.in/feed/"><span>Zhua Xia</span></a></li>
+						<li id="yahoo_reader"><a rel="external nofollow" class="reader" title="Subscribe with My Yahoo!"	href="http://add.my.yahoo.com/rss?url=http://segfault.in/feed/"><span>My Yahoo!</span></a></li>
+						<li id="newsgator_reader"><a rel="external nofollow" class="reader" title="Subscribe with newsgator"	href="http://www.newsgator.com/ngs/subscriber/subfext.aspx?url=http://segfault.in/feed/"><span>newsgator</span></a></li>
+						<li id="bloglines_reader"><a rel="external nofollow" class="reader" title="Subscribe with Bloglines"	href="http://www.bloglines.com/sub/http://segfault.in/feed/"><span>Bloglines</span></a></li>
+						<li id="inezha_reader"><a rel="external nofollow" class="reader" title="Subscribe with iNezha"	href="http://inezha.com/add?url=http://segfault.in/feed/"><span>iNezha</span></a></li>
+					</ul>
+							</div>
+						<div class="fixed"></div>
+		</div>
+	</div-->
+
+	<!-- showcase -->
+	
+<div id="subscribe_me-3" class="widget subscribe_me"><h3>Syndicate</h3><div class="subscribe_me_services">
+<div class="float_feed_button"><a href="http://segfault.in/feed/" title="RSS Feed" class="no_icon"><img src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/feed-large.gif" alt="RSS feed" height="48" width="48"></a></div>
+<div class="subscribe_me_text">
+<p>Subscribe to this site's RSS feed.</p>
+</div>
+</div>
+<div class="subscribe_me_ruler"></div>
+<div class="subscribe_me_extra" style="display: none;">
+<a href="feed:http://segfault.in/feed/" class="rss_feed no_icon" title="Desktop Reader" rel="nofollow">Desktop Reader</a>
+<a href="http://www.bloglines.com/sub/http://segfault.in/feed/" class="bloglines no_icon" title="Bloglines" rel="nofollow">Bloglines</a>
+<a href="http://fusion.google.com/add?feedurl=http%3A%2F%2Fsegfault.in%2Ffeed%2F" class="google no_icon" title="Google" rel="nofollow">Google</a>
+<a href="http://www.live.com/?add=http%3A%2F%2Fsegfault.in%2F" class="live no_icon" title="Live" rel="nofollow">Live</a>
+<a href="http://www.netvibes.com/subscribe.php?url=http%3A%2F%2Fsegfault.in%2Ffeed%2F" class="netvibes no_icon" title="Netvibes" rel="nofollow">Netvibes</a>
+<a href="http://www.newsgator.com/ngs/subscriber/subext.aspx?url=http%3A%2F%2Fsegfault.in%2Ffeed%2F" class="newsgator no_icon" title="Newsgator" rel="nofollow">Newsgator</a>
+<a href="http://add.my.yahoo.com/rss?url=http%3A%2F%2Fsegfault.in%2Ffeed%2F" class="yahoo no_icon" title="Yahoo!" rel="nofollow">Yahoo!</a>
+<a href="http://www.semiologic.com/resources/blogging/help-with-feeds/" class="help no_icon" title="What's This?" rel="nofollow">What's This?</a>
+<div class="subscribe_me_spacer"></div>
+</div>
+</div><div id="text-4" class="widget widget_text">			<div class="textwidget"><script src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/all.js"></script><fb:like-box class=" fb_iframe_widget " href="http://www.facebook.com/segfault.in" width="252" connections="9" stream="false" header="true"><span><iframe src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/likebox.htm" class="fb_ltr" style="border: medium none; overflow: hidden; height: 290px; width: 252px;" name="f199b44035cae36" id="f286665a2df6174" scrolling="no"></iframe></span></fb:like-box></div>
+		</div><div id="feedburneremailwidget-3" class="widget FeedburnerEmailWidget"><h3>Subscribe Via E-Mail</h3><form id="feedburner_email_widget_sbef" action="http://feedburner.google.com/fb/a/mailverify" method="post" onsubmit="window.open('http://feedburner.google.com/fb/a/mailverify?uri=segfaultblog', 'popupwindow', 'scrollbars=yes,width=550,height=520');return true;" target="popupwindow"><label><br></label><input id="feedburner_email_widget_sbef_email" name="email" type="text"><input value="segfaultblog" name="uri" type="hidden"><input name="loc" value="en_US" type="hidden"><input id="feedburner_email_widget_sbef_submit" value="Subscribe" type="submit"><label>Delivered by <a href="http://feedburner.google.com/" target="_blank">FeedBurner</a></label></form></div><!-- Wordpress Popular Posts Plugin v2.2.1 [W] [all] [regular] -->
+<div id="wpp-3" class="widget popular-posts">
+<h3>Popular Posts</h3><ul>
+<li><a href="http://segfault.in/2010/03/paramiko-ssh-and-sftp-with-python/" title="Paramiko: SSH and SFTP With Python"><span class="wpp-post-title">Paramiko: SSH and SFTP With Python</span></a> </li>
+<li><a href="http://segfault.in/2010/03/python-rrdtool-tutorial/" title="Python RRDTool Tutorial"><span class="wpp-post-title">Python RRDTool Tutorial</span></a> </li>
+<li><a href="http://segfault.in/2010/07/parsing-html-table-in-python-with-beautifulsoup/" title="Parsing HTML table in Python with BeautifulSoup"><span class="wpp-post-title">Parsing HTML table in Python with BeautifulSoup</span></a> </li>
+<li><a href="http://segfault.in/2010/07/playing-with-python-and-gmail-part-1/" title="Playing With Python And Gmail"><span class="wpp-post-title">Playing With Python And Gmail</span></a> </li>
+<li><a href="http://segfault.in/2010/10/ffmpeg-tricks-you-should-know-about/" title="FFmpeg Tricks You Should Know About"><span class="wpp-post-title">FFmpeg Tricks You Should Know About</span></a> </li>
+<li><a href="http://segfault.in/2010/11/decrypt-https-traffic-using-wireshark-and-key-file/" title="Decrypt HTTPS Traffic Using Wireshark And Key File"><span class="wpp-post-title">Decrypt HTTPS Traffic Using Wireshark And Key File</span></a> </li>
+<li><a href="http://segfault.in/2010/12/sending-gmail-from-python/" title="Sending Emails Via Gmail SMTP With Python"><span class="wpp-post-title">Sending Emails Via Gmail SMTP With Python</span></a> </li>
+<li><a href="http://segfault.in/2010/02/5-ssh-tricks-you-must-know/" title="5 SSH Tricks You Must Know"><span class="wpp-post-title">5 SSH Tricks You Must Know</span></a> </li>
+<li><a href="http://segfault.in/2010/03/choose-your-vim-color-scheme-with-color-sampler-pack/" title="Choose Your VIM Color Scheme With Color Sampler Pack"><span class="wpp-post-title">Choose Your VIM Color Scheme With Color Sampler Pack</span></a> </li>
+<li><a href="http://segfault.in/2010/08/playing-with-python-and-gmail-part-2/" title="Playing With Python And Gmail – Part 2"><span class="wpp-post-title">Playing With Python And Gmail – Part 2</span></a> </li>
+<li><a href="http://segfault.in/2010/01/vim-plugins-nerd-commenter/" title="Vim Plugin: NERD Commenter"><span class="wpp-post-title">Vim Plugin: NERD Commenter</span></a> </li>
+<li><a href="http://segfault.in/2010/11/playing-with-python-and-couchdb/" title="Playing With Python And CouchDB"><span class="wpp-post-title">Playing With Python And CouchDB</span></a> </li>
+<li><a href="http://segfault.in/2010/07/pdf-manipulations-and-conversions-from-linux-command-prompt/" title="PDF Manipulations And Conversions From Linux Command Prompt"><span class="wpp-post-title">PDF Manipulations And Conversions From Linux Command Prompt</span></a> </li>
+<li><a href="http://segfault.in/2010/03/keep-track-of-configuration-changes-using-etckeeper/" title="Keep Track Of Configuration Changes Using etckeeper"><span class="wpp-post-title">Keep Track Of Configuration Changes Using etckeeper</span></a> </li>
+<li><a href="http://segfault.in/2010/10/freebsd-net-inet-ip-sysctls-explained/" title="FreeBSD net.inet.ip Sysctls Explained"><span class="wpp-post-title">FreeBSD net.inet.ip Sysctls Explained</span></a> </li>
+
+</ul>
+</div>
+<!-- End Wordpress Popular Posts Plugin v2.2.1 -->
+		<div id="recent-posts-3" class="widget widget_recent_entries">		<h3>Recent Posts</h3>		<ul>
+				<li><a href="http://segfault.in/2010/12/ssh-and-scp-with-php/" title="PHP SSH2: Bindings for the libssh2 library">PHP SSH2: Bindings for the libssh2 library</a></li>
+				<li><a href="http://segfault.in/2010/12/sending-gmail-from-python/" title="Sending Emails Via Gmail SMTP With Python">Sending Emails Via Gmail SMTP With Python</a></li>
+				<li><a href="http://segfault.in/2010/11/decrypt-https-traffic-using-wireshark-and-key-file/" title="Decrypt HTTPS Traffic Using Wireshark And Key File">Decrypt HTTPS Traffic Using Wireshark And Key File</a></li>
+				<li><a href="http://segfault.in/2010/11/java-tip-non-blocking-way-to-download-contents-from-web/" title="[Java-Tip] Non-Blocking Method To Download Files From Web">[Java-Tip] Non-Blocking Method To Download Files From Web</a></li>
+				<li><a href="http://segfault.in/2010/11/playing-with-python-and-couchdb/" title="Playing With Python And CouchDB">Playing With Python And CouchDB</a></li>
+				<li><a href="http://segfault.in/2010/10/how-to-expand-usable-storage-space-in-ubuntu/" title="How To Expand Usable Storage Space In Ubuntu">How To Expand Usable Storage Space In Ubuntu</a></li>
+				<li><a href="http://segfault.in/2010/10/freebsd-net-inet-ip-sysctls-explained/" title="FreeBSD net.inet.ip Sysctls Explained">FreeBSD net.inet.ip Sysctls Explained</a></li>
+				<li><a href="http://segfault.in/2010/10/ffmpeg-tricks-you-should-know-about/" title="FFmpeg Tricks You Should Know About">FFmpeg Tricks You Should Know About</a></li>
+				<li><a href="http://segfault.in/2010/10/vim-plugin-for-gist/" title="gist.vim: Vim Plugin For Gist">gist.vim: Vim Plugin For Gist</a></li>
+				<li><a href="http://segfault.in/2010/10/shorten-urls-using-python-and-bit-ly/" title="Shorten URLs using Python and bit.ly">Shorten URLs using Python and bit.ly</a></li>
+				<li><a href="http://segfault.in/2010/10/shorten-urls-using-google-and-python/" title="Shorten URLs using goo.gl and Python">Shorten URLs using goo.gl and Python</a></li>
+				<li><a href="http://segfault.in/2010/09/how-to-set-cpu-affinity-for-a-process-in-freebsd/" title="How to set CPU affinity for a process in FreeBSD">How to set CPU affinity for a process in FreeBSD</a></li>
+				<li><a href="http://segfault.in/2010/08/data-compression-and-archiving-using-python/" title="Data Compression and Archiving Using Python">Data Compression and Archiving Using Python</a></li>
+				<li><a href="http://segfault.in/2010/08/playing-with-python-and-gmail-part-2/" title="Playing With Python And Gmail – Part 2">Playing With Python And Gmail – Part 2</a></li>
+				<li><a href="http://segfault.in/2010/07/playing-with-python-and-gmail-part-1/" title="Playing With Python And Gmail">Playing With Python And Gmail</a></li>
+				</ul>
+		</div><div id="categories-4" class="widget widget_categories"><h3>Categories</h3>		<ul>
+	<li class="cat-item cat-item-81"><a href="http://segfault.in/topic/debianubuntu/" title="View all posts filed under DEBIAN/UBUNTU">DEBIAN/UBUNTU</a> (6)
+</li>
+	<li class="cat-item cat-item-4"><a href="http://segfault.in/topic/freebsd/" title="View all posts filed under FREEBSD">FREEBSD</a> (3)
+</li>
+	<li class="cat-item cat-item-7"><a href="http://segfault.in/topic/how-tos/" title="View all posts filed under HOW-TOS">HOW-TOS</a> (14)
+</li>
+	<li class="cat-item cat-item-8"><a href="http://segfault.in/topic/java/" title="View all posts filed under JAVA">JAVA</a> (1)
+</li>
+	<li class="cat-item cat-item-9"><a href="http://segfault.in/topic/linux/" title="View all posts filed under LINUX">LINUX</a> (5)
+</li>
+	<li class="cat-item cat-item-84"><a href="http://segfault.in/topic/php/" title="View all posts filed under PHP">PHP</a> (1)
+</li>
+	<li class="cat-item cat-item-11"><a href="http://segfault.in/topic/programming/" title="View all posts filed under PROGRAMMING">PROGRAMMING</a> (2)
+</li>
+	<li class="cat-item cat-item-12"><a href="http://segfault.in/topic/python/" title="View all posts filed under PYTHON">PYTHON</a> (12)
+</li>
+	<li class="cat-item cat-item-1"><a href="http://segfault.in/topic/uncategorized/" title="View all posts filed under Uncategorized">Uncategorized</a> (1)
+</li>
+	<li class="cat-item cat-item-14"><a href="http://segfault.in/topic/vim/" title="View all posts filed under VIM">VIM</a> (4)
+</li>
+		</ul>
+</div><div id="recent-comments-3" class="widget widget_recent_comments"><h3>Recent Comments</h3><ul id="recentcomments"><li class="recentcomments">grillermo on <a href="http://segfault.in/2010/03/paramiko-ssh-and-sftp-with-python/#comment-4563">Paramiko: SSH and SFTP With Python</a></li><li class="recentcomments"><a href="http://www.radnombugs.com/" class="url">Sacx</a> on <a href="http://segfault.in/2010/12/ssh-and-scp-with-php/#comment-3558">PHP SSH2: Bindings for the libssh2 library</a></li><li class="recentcomments"><a href="http://www.dound.com/" class="url">David Underhill</a> on <a href="http://segfault.in/2010/03/paramiko-ssh-and-sftp-with-python/#comment-2730">Paramiko: SSH and SFTP With Python</a></li><li class="recentcomments">Vimal on <a href="http://segfault.in/2010/07/reveal-invisible-mode-friends-in-your-gtalk-buddy-list/#comment-2650">Catch Invisible Friends On GTalk The Python Way</a></li><li class="recentcomments">crinus on <a href="http://segfault.in/2010/07/playing-with-python-and-gmail-part-1/#comment-2538">Playing With Python And Gmail</a></li></ul></div><div id="text-5" class="widget widget_text">			<div class="textwidget"><a rel="nofollow" href="http://www.alexa.com/siteinfo/segfault.in"><a class="AlexaSiteStatsWidget" href="http://www.alexa.com/data/details/main?url=http://segfault.in"><img alt="Alexa Certified Site Stats for segfault.in" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/s.gif" border="0"></a><script type="text/javascript" language="JavaScript" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/a.js"></script></a></div>
+		</div></div>
+<!-- sidebar north END -->
+
+<div id="centersidebar">
+
+	<!-- sidebar east START -->
+	<div id="eastsidebar" class="sidebar">
+	<div id="text-6" class="widget widget_text">			<div class="textwidget"><a href="http://topofblogs.com/linux_unix"><img src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/38779.gif" alt="TopOfBlogs" rel="nofollow" border="0"></a></div>
+		</div>	</div>
+	<!-- sidebar east END -->
+
+	<!-- sidebar west START -->
+	<div id="westsidebar" class="sidebar">
+	<div id="tag_cloud-2" class="widget widget_tag_cloud"><h3>Tags</h3><div class="tagcloud"><a href="http://segfault.in/tag/etc/" class="tag-link-15" title="1 topic" style="font-size: 8pt;">/etc</a>
+<a href="http://segfault.in/tag/affinity/" class="tag-link-16" title="1 topic" style="font-size: 8pt;">affinity</a>
+<a href="http://segfault.in/tag/api/" class="tag-link-17" title="1 topic" style="font-size: 8pt;">api</a>
+<a href="http://segfault.in/tag/apt/" class="tag-link-18" title="1 topic" style="font-size: 8pt;">apt</a>
+<a href="http://segfault.in/tag/aptitude/" class="tag-link-19" title="2 topics" style="font-size: 11.8769pt;">aptitude</a>
+<a href="http://segfault.in/tag/archives/" class="tag-link-20" title="1 topic" style="font-size: 8pt;">archives</a>
+<a href="http://segfault.in/tag/audio-conversion/" class="tag-link-21" title="1 topic" style="font-size: 8pt;">audio conversion</a>
+<a href="http://segfault.in/tag/beautifulsoup/" class="tag-link-22" title="1 topic" style="font-size: 8pt;">beautifulsoup</a>
+<a href="http://segfault.in/tag/bit-ly/" class="tag-link-23" title="1 topic" style="font-size: 8pt;">bit.ly</a>
+<a href="http://segfault.in/tag/bzip/" class="tag-link-24" title="1 topic" style="font-size: 8pt;">bzip</a>
+<a href="http://segfault.in/tag/chat/" class="tag-link-26" title="1 topic" style="font-size: 8pt;">chat</a>
+<a href="http://segfault.in/tag/command/" class="tag-link-27" title="1 topic" style="font-size: 8pt;">command</a>
+<a href="http://segfault.in/tag/compression/" class="tag-link-28" title="1 topic" style="font-size: 8pt;">compression</a>
+<a href="http://segfault.in/tag/configuration/" class="tag-link-29" title="3 topics" style="font-size: 14.4615pt;">configuration</a>
+<a href="http://segfault.in/tag/couchdb/" class="tag-link-30" title="1 topic" style="font-size: 8pt;">couchdb</a>
+<a href="http://segfault.in/tag/cpu/" class="tag-link-31" title="2 topics" style="font-size: 11.8769pt;">cpu</a>
+<a href="http://segfault.in/tag/crypt/" class="tag-link-32" title="1 topic" style="font-size: 8pt;">crypt</a>
+<a href="http://segfault.in/tag/currency/" class="tag-link-33" title="1 topic" style="font-size: 8pt;">currency</a>
+<a href="http://segfault.in/tag/debconf/" class="tag-link-34" title="1 topic" style="font-size: 8pt;">debconf</a>
+<a href="http://segfault.in/tag/debianubuntu/" class="tag-link-81" title="3 topics" style="font-size: 14.4615pt;">DEBIAN/UBUNTU</a>
+<a href="http://segfault.in/tag/decrypt/" class="tag-link-35" title="1 topic" style="font-size: 8pt;">decrypt</a>
+<a href="http://segfault.in/tag/email/" class="tag-link-36" title="1 topic" style="font-size: 8pt;">email</a>
+<a href="http://segfault.in/tag/etckeeper/" class="tag-link-37" title="1 topic" style="font-size: 8pt;">etckeeper</a>
+<a href="http://segfault.in/tag/ffmpef/" class="tag-link-38" title="1 topic" style="font-size: 8pt;">ffmpef</a>
+<a href="http://segfault.in/tag/filesystem/" class="tag-link-39" title="1 topic" style="font-size: 8pt;">filesystem</a>
+<a href="http://segfault.in/tag/finance/" class="tag-link-40" title="1 topic" style="font-size: 8pt;">finance</a>
+<a href="http://segfault.in/tag/gist/" class="tag-link-41" title="1 topic" style="font-size: 8pt;">gist</a>
+<a href="http://segfault.in/tag/git/" class="tag-link-42" title="1 topic" style="font-size: 8pt;">git</a>
+<a href="http://segfault.in/tag/gmail/" class="tag-link-43" title="5 topics" style="font-size: 18.3385pt;">gmail</a>
+<a href="http://segfault.in/tag/google/" class="tag-link-44" title="1 topic" style="font-size: 8pt;">google</a>
+<a href="http://segfault.in/tag/gtalk/" class="tag-link-45" title="1 topic" style="font-size: 8pt;">gtalk</a>
+<a href="http://segfault.in/tag/gzip/" class="tag-link-46" title="1 topic" style="font-size: 8pt;">gzip</a>
+<a href="http://segfault.in/tag/html/" class="tag-link-47" title="1 topic" style="font-size: 8pt;">html</a>
+<a href="http://segfault.in/tag/https/" class="tag-link-48" title="1 topic" style="font-size: 8pt;">https</a>
+<a href="http://segfault.in/tag/ilb/" class="tag-link-49" title="1 topic" style="font-size: 8pt;">ilb</a>
+<a href="http://segfault.in/tag/imap/" class="tag-link-50" title="2 topics" style="font-size: 11.8769pt;">imap</a>
+<a href="http://segfault.in/tag/imaplib/" class="tag-link-51" title="2 topics" style="font-size: 11.8769pt;">imaplib</a>
+<a href="http://segfault.in/tag/interface/" class="tag-link-52" title="1 topic" style="font-size: 8pt;">interface</a>
+<a href="http://segfault.in/tag/java/" class="tag-link-8" title="1 topic" style="font-size: 8pt;">JAVA</a>
+<a href="http://segfault.in/tag/java-tips/" class="tag-link-53" title="1 topic" style="font-size: 8pt;">java-tips</a>
+<a href="http://segfault.in/tag/mail/" class="tag-link-82" title="1 topic" style="font-size: 8pt;">mail</a>
+<a href="http://segfault.in/tag/plugin/" class="tag-link-60" title="4 topics" style="font-size: 16.6154pt;">plugin</a>
+<a href="http://segfault.in/tag/python/" class="tag-link-12" title="8 topics" style="font-size: 22pt;">PYTHON</a>
+<a href="http://segfault.in/tag/ssh/" class="tag-link-65" title="3 topics" style="font-size: 14.4615pt;">SSH</a>
+<a href="http://segfault.in/tag/tips/" class="tag-link-69" title="2 topics" style="font-size: 11.8769pt;">tips</a></div>
+</div>	</div>
+	<!-- sidebar west END -->
+	<div class="fixed"></div>
+</div>
+
+<!-- sidebar south START -->
+<div id="southsidebar" class="sidebar">
+<div id="archives-4" class="widget widget_archive"><h3>Archives</h3>		<ul>
+			<li><a href="http://segfault.in/2010/12/" title="December 2010">December 2010</a>&nbsp;(2)</li>
+	<li><a href="http://segfault.in/2010/11/" title="November 2010">November 2010</a>&nbsp;(3)</li>
+	<li><a href="http://segfault.in/2010/10/" title="October 2010">October 2010</a>&nbsp;(6)</li>
+	<li><a href="http://segfault.in/2010/09/" title="September 2010">September 2010</a>&nbsp;(1)</li>
+	<li><a href="http://segfault.in/2010/08/" title="August 2010">August 2010</a>&nbsp;(2)</li>
+	<li><a href="http://segfault.in/2010/07/" title="July 2010">July 2010</a>&nbsp;(7)</li>
+	<li><a href="http://segfault.in/2010/04/" title="April 2010">April 2010</a>&nbsp;(2)</li>
+	<li><a href="http://segfault.in/2010/03/" title="March 2010">March 2010</a>&nbsp;(10)</li>
+	<li><a href="http://segfault.in/2010/02/" title="February 2010">February 2010</a>&nbsp;(1)</li>
+	<li><a href="http://segfault.in/2010/01/" title="January 2010">January 2010</a>&nbsp;(1)</li>
+	<li><a href="http://segfault.in/2009/12/" title="December 2009">December 2009</a>&nbsp;(1)</li>
+	<li><a href="http://segfault.in/2008/05/" title="May 2008">May 2008</a>&nbsp;(1)</li>
+	<li><a href="http://segfault.in/2008/04/" title="April 2008">April 2008</a>&nbsp;(2)</li>
+	<li><a href="http://segfault.in/2012/03/" title=" 0"> 0</a>&nbsp;(1)</li>
+		</ul>
+</div></div>
+<!-- sidebar south END -->
+
+</div>
+<!-- sidebar END -->
+	<div class="fixed"></div>
+</div>
+<!-- content END -->
+
+<!-- footer START -->
+<div id="footer">
+	<a id="gotop" href="#" onclick="MGJS.goTop();return false;">Top</a>
+	<a id="powered" href="http://wordpress.org/">WordPress</a>
+	<div id="copyright">
+		Copyright © 2008-2012 segfault.in	</div>
+	<div id="themeinfo">
+		Theme by <a href="http://www.neoease.com/">NeoEase</a>. Valid <a href="http://validator.w3.org/check?uri=referer">XHTML 1.1</a> and <a href="http://jigsaw.w3.org/css-validator/check/referer?profile=css3">CSS 3</a>.	</div>
+</div>
+<!-- footer END -->
+
+</div>
+<!-- container END -->
+</div>
+<!-- wrap END -->
+
+<p><a onclick='document.cookie="wpmp_switcher=mobile;path=/;expires=Tue, 01-01-2030 00:00:00 GMT";' href="http://segfault.in/2010/07/playing-with-python-and-gmail-part-1/?wpmp_switcher=mobile">Switch to our mobile site</a></p><script type="text/javascript" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/gprofiles.js"></script>
+<script type="text/javascript">
+/* <![CDATA[ */
+var WPGroHo = {"my_hash":""};
+/* ]]> */
+</script>
+<script type="text/javascript" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/wpgroho.js"></script>
+	<div style="display:none">
+	<div class="grofile-hash-map-d8a9170ec498326fc4774635f0e9e336">
+	</div>
+	<div class="grofile-hash-map-2741a8eedd8a624abd73021c7d67bd14">
+	</div>
+	<div class="grofile-hash-map-0560302f3a88ab2b56f74c28fe039470">
+	</div>
+	<div class="grofile-hash-map-cad882de941cfa85b1533fe8decebad5">
+	</div>
+	<div class="grofile-hash-map-7aad32dfb6c3f8931bb3a65c1f79ba05">
+	</div>
+	<div class="grofile-hash-map-f9185209afd93344d20150b6a24bfc40">
+	</div>
+	<div class="grofile-hash-map-f3a083175d83b8b482d361878ab29768">
+	</div>
+	</div>
+<script type="text/javascript" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/sharing.js"></script>
+	<script type="text/javascript" charset="utf-8">
+	function sharing_plusone( obj ) { 
+		jQuery.ajax( {
+			url: 'http://segfault.in/2010/07/playing-with-python-and-gmail-part-1/?share=google-plus-1',
+			type: 'POST',
+			data: obj
+		} );
+	}
+	</script>
+	<script gapi_processed="true" type="text/javascript" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/plusone.js"></script>
+<script type="text/javascript" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/scripts.js"></script>
+
+	<script src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/e-201211.js" type="text/javascript"></script>
+	<script type="text/javascript">
+	st_go({v:'ext',j:'1:1.2.2',blog:'5783819',post:'1050'});
+	var load_cmc = function(){linktracker_init(5783819,1050,2);};
+	if ( typeof addLoadEvent != 'undefined' ) addLoadEvent(load_cmc);
+	else load_cmc();
+	</script><img id="wpstats" src="segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail%20part%201_files/g.gif" alt="">
+
+
+
+</body></html>

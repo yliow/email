@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+		<title>Buffer Button</title>
+		<style type="text/css">
+			body{padding:0;margin:0;}
+			a#buffer_button {
+				width: 55px;
+				height: 20px;
+				display: block;
+				overflow: hidden;
+				background-image: url(http://static.bufferapp.com/images/buffer_button.png);
+				float: left;
+			}
+			a#buffer_button span {
+				position: absolute;
+				left: -99999px;
+			}
+			a#buffer_button:hover {
+				background-position: 0 -20px;
+			}
+			a#buffer_button:active {
+				background-position: 0 -40px;
+			}
+			.vertical a#buffer_button {
+				margin-top: 42px;
+			}
+			
+			/* start horizontal count styles */
+			.horizontal .bb-count {
+				float: left;
+				margin-left: 3px;
+				padding-left: 8px;
+				background-image: url(http://static.bufferapp.com/images/buffer_button.png);
+				background-position: 0 -60px;
+				position: relative;
+				height: 20px;
+				line-height: 20px;
+				text-align: center;
+				text-shadow: 0 1px 0 #fff;
+				cursor: pointer;
+				text-decoration: none;
+				color: #555;
+			}
+			.horizontal .bb-count:hover {
+				background-position: 0 -80px;
+				color: #222;
+			}
+			.horizontal .bb-count span {
+				font-size: 12px;
+				font-family: arial, verdana;
+				text-decoration: none;
+				font-weight: bold;
+				background-image: url(http://static.bufferapp.com/images/buffer_button.png);
+				background-position: right -60px;
+				padding: 0 7px 0 3px;
+				margin: 0 -1px 0 0;
+				display: block;
+			}
+			.horizontal .bb-count:hover span, .bb-count span:hover {
+				background-position: right -80px;
+				color: #222;
+			}
+			/* end horizontal count styles */
+			
+			/* start vertical count styles */
+			.vertical .bb-count {
+				position: absolute;
+				top: 0;
+				left: 0;
+				background-image: url(http://static.bufferapp.com/images/buffer_button.png);
+				background-position: 0 -100px;
+				height: 39px;
+				line-height: 39px;
+				text-align: center;
+				text-shadow: 0 1px 0 #fff;
+				cursor: pointer;
+				width: 55px;
+				text-decoration: none;
+			}
+			.vertical .bb-count:hover {
+				background-position: 0 -139px;
+			}
+			.vertical .bb-count span {
+				color: #555;
+				font-size: 16px;
+				font-family: arial, verdana;
+				text-decoration: none;
+				font-weight: bold;
+				background-image: url(http://static.bufferapp.com/images/buffer_button.png);
+				background-position: 0 -100px;
+				display: block;
+				line-height: 36px;
+			}
+			.vertical .bb-count:hover span, .bb-count span:hover {
+				background-position: 0 -139px;
+				color: #222;
+			}
+			/* end vertical count styles */
+		</style>
+	</head>
+	
+		<body class="vertical error">
+		<span class="bb">
+			<a id="buffer_button" target="_blank" href="http://bufferapp.com/add?url=http%3A%2F%2Fsegfault.in%2F2010%2F07%2Fplaying-with-python-and-gmail-part-1%2F&amp;text=segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail&amp;count=vertical&amp;source=button&amp;utm_source=http%3A%2F%2Fsegfault.in%2F2010%2F07%2Fplaying-with-python-and-gmail-part-1%2F&amp;utm_medium=buffer_button&amp;utm_campaign=buffer"><span>Buffer</span></a>
+		</span>
+		<a class="bb-count" target="_blank" href="http://bufferapp.com/add?url=http%3A%2F%2Fsegfault.in%2F2010%2F07%2Fplaying-with-python-and-gmail-part-1%2F&amp;text=segfault.in%20%C2%BB%20Playing%20With%20Python%20And%20Gmail&amp;count=vertical&amp;source=button&amp;utm_source=http%3A%2F%2Fsegfault.in%2F2010%2F07%2Fplaying-with-python-and-gmail-part-1%2F&amp;utm_medium=buffer_button&amp;utm_campaign=buffer">
+			<span id="buffer_count">0</span>
+		</a>
+	
+
+</body></html>
